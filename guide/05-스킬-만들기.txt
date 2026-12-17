@@ -1,0 +1,35 @@
+05. 스킬 만들기
+
+자주 하는 확인 과정을 스킬로 남깁니다.
+예시는 "Scene의 Tris가 Quest 권장 범위 안인지 캡처로 확인하기"입니다.
+
+스킬 하나는 폴더 하나이고, 안에 SKILL.md가 있습니다.
+SKILL.md 맨 위의 description을 보고 AI가 언제 이 스킬을 쓸지 정합니다.
+
+
+[명령] 예시 스킬 복사 (저장소 맨 위에서)
+Claude Code
+  Windows:      xcopy /E /I examples\skills\scene-budget demo-project\.claude\skills\scene-budget
+  macOS, Linux: mkdir -p demo-project/.claude/skills && cp -r examples/skills/scene-budget demo-project/.claude/skills/
+
+Codex
+  Windows:      xcopy /E /I examples\skills\scene-budget demo-project\.agents\skills\scene-budget
+  macOS, Linux: mkdir -p demo-project/.agents/skills && cp -r examples/skills/scene-budget demo-project/.agents/skills/
+
+복사한 뒤 AI CLI를 다시 켜야 새 스킬을 읽습니다.
+
+
+[직접 만들 때]
+한 번 잘된 작업 직후에 AI에게 정리시키는 것이 가장 쉽습니다.
+
+[프롬프트]
+방금 Quest 2와 Quest 3로 바꿔 가며 캡처한 과정을 스킬로 정리해 줘.
+이름은 scene-budget, 위치는 .claude/skills/scene-budget/SKILL.md로 해 줘.
+보고는 Tris 합계와 범위 판정을 표로, 캡처를 같이 보여 주게 해 줘.
+[프롬프트 끝]
+
+
+[참고할 만한 공개 스킬과 도구]
+examples/README.md에 주소를 모아 두었습니다.
+
+다음: 06-스킬로-확인.txt

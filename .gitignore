@@ -1,0 +1,12 @@
+demo-project/[Ll]ibrary/
+demo-project/[Tt]emp/
+demo-project/[Ll]ogs/
+demo-project/[Oo]bj/
+demo-project/[Bb]uild/
+demo-project/[Uu]ser[Ss]ettings/
+demo-project/.vs/
+demo-project/*.csproj
+demo-project/*.sln
+demo-project/*.slnx
+.DS_Store
+Thumbs.db
