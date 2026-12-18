@@ -1,6 +1,6 @@
 04. 지시 파일 만들기
 
-매번 반복해서 말하던 규칙을 프로젝트 폴더 맨 위의 파일 하나에 적습니다.
+매번 반복해서 말하던 것을 프로젝트 폴더 맨 위의 파일 하나에 적습니다.
 AI CLI는 세션을 시작할 때마다 이 파일을 읽습니다.
 
 Claude Code는 CLAUDE.md, Codex는 AGENTS.md라는 이름을 씁니다.
@@ -13,15 +13,21 @@ macOS, Linux: cp examples/CLAUDE.md demo-project/CLAUDE.md
 Codex라면 이름만 AGENTS.md로 바꿔 복사합니다.
 
 
+[이 예시에서 중요한 줄]
+## 목표 기기
+- Meta Quest 2. Scene의 Tris 합계는 Meta 권장 범위(75만에서 100만) 안에 둔다.
+
+이 줄이 있으면 "Quest 2 기준으로"라고 매번 말하지 않아도 AI가 압니다.
+
+
 [직접 만들 때]
 AI CLI에서 /init을 입력하면 프로젝트를 읽고 초안을 만들어 줍니다.
-초안에서 틀린 줄을 고치고, 아래처럼 우리 팀만 아는 규칙을 더합니다.
+초안에서 틀린 줄을 고치고, 아래처럼 우리 프로젝트만 아는 것을 더합니다.
 
 
 [프롬프트]
-CLAUDE.md에 두 줄을 더해 줘.
-- 에디터 스크립트는 Assets/Editor에 둔다.
-- Scene을 바꿨으면 저장하기 전에 묻는다.
+CLAUDE.md에 목표 기기를 적어 줘.
+- Meta Quest 2. Scene의 Tris 합계는 Meta 권장 범위(75만에서 100만) 안에 둔다.
 [프롬프트 끝]
 
 

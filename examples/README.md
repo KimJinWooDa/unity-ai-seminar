@@ -3,7 +3,7 @@
 | 파일 | 내용 |
 |---|---|
 | CLAUDE.md | demo-project용 지시 파일. Codex에서는 이름을 AGENTS.md로 바꿔 씁니다. |
-| skills/scene-budget/SKILL.md | Scene의 Tris가 Quest 권장 범위 안인지 캡처로 확인하는 스킬 |
+| skills/quest-tris/SKILL.md | 물체 갤러리로 무거운 물체를 찾고, Tris 합계를 Quest 권장 범위에 맞추는 방법을 시험해 보고하는 스킬 |
 
 ## 지시 파일과 스킬을 만들 때 도움이 되는 것
 

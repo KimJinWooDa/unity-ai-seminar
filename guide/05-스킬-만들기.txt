@@ -1,7 +1,7 @@
 05. 스킬 만들기
 
-자주 하는 확인 과정을 스킬로 남깁니다.
-예시는 "Scene의 Tris가 Quest 권장 범위 안인지 캡처로 확인하기"입니다.
+자주 하는 작업 과정을 스킬로 남깁니다.
+예시는 "물체 갤러리로 무거운 물체를 찾고, Tris 합계를 Quest 권장 범위에 맞추는 방법 시험하기"입니다.
 
 스킬 하나는 폴더 하나이고, 안에 SKILL.md가 있습니다.
 SKILL.md 맨 위의 description을 보고 AI가 언제 이 스킬을 쓸지 정합니다.
@@ -9,23 +9,30 @@ SKILL.md 맨 위의 description을 보고 AI가 언제 이 스킬을 쓸지 정�
 
 [명령] 예시 스킬 복사 (저장소 맨 위에서)
 Claude Code
-  Windows:      xcopy /E /I examples\skills\scene-budget demo-project\.claude\skills\scene-budget
-  macOS, Linux: mkdir -p demo-project/.claude/skills && cp -r examples/skills/scene-budget demo-project/.claude/skills/
+  Windows:      xcopy /E /I examples\skills\quest-tris demo-project\.claude\skills\quest-tris
+  macOS, Linux: mkdir -p demo-project/.claude/skills && cp -r examples/skills/quest-tris demo-project/.claude/skills/
 
 Codex
-  Windows:      xcopy /E /I examples\skills\scene-budget demo-project\.agents\skills\scene-budget
-  macOS, Linux: mkdir -p demo-project/.agents/skills && cp -r examples/skills/scene-budget demo-project/.agents/skills/
+  Windows:      xcopy /E /I examples\skills\quest-tris demo-project\.agents\skills\quest-tris
+  macOS, Linux: mkdir -p demo-project/.agents/skills && cp -r examples/skills/quest-tris demo-project/.agents/skills/
 
 복사한 뒤 AI CLI를 다시 켜야 새 스킬을 읽습니다.
+
+
+[스킬에 적힌 Tris 맞추는 방법 두 가지]
+- 복사본 끄기: 같은 모델이 두 번 들어간 곳을 찾아 하나를 끈다.
+- 스캔 해상도 낮추기: 스캔 모델의 detail을 7에서 6으로 낮춘다.
+하나씩 시험하고 캡처한 뒤 원래대로 돌립니다. 고르는 것은 사람이 합니다.
 
 
 [직접 만들 때]
 한 번 잘된 작업 직후에 AI에게 정리시키는 것이 가장 쉽습니다.
 
 [프롬프트]
-방금 Quest 2와 Quest 3로 바꿔 가며 캡처한 과정을 스킬로 정리해 줘.
-이름은 scene-budget, 위치는 .claude/skills/scene-budget/SKILL.md로 해 줘.
-보고는 Tris 합계와 범위 판정을 표로, 캡처를 같이 보여 주게 해 줘.
+방금 복사본을 끄고, 스캔 해상도를 낮춰 보며 캡처한 과정을 스킬로 정리해 줘.
+이름은 quest-tris, 위치는 .claude/skills/quest-tris/SKILL.md로 해 줘.
+목표 기기는 CLAUDE.md를 따르게 하고,
+보고는 방법별 Tris 합계와 판정을 표로, 캡처를 같이 보여 주게 해 줘.
 [프롬프트 끝]
 
 
