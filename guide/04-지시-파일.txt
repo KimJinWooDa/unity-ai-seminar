@@ -6,9 +6,13 @@ AI CLI는 세션을 시작할 때마다 이 파일을 읽습니다.
 Claude Code는 CLAUDE.md, Codex는 AGENTS.md라는 이름을 씁니다.
 
 
-[명령] 예시 파일 복사 (저장소 맨 위에서)
-Windows:      copy examples\CLAUDE.md demo-project\CLAUDE.md
-macOS, Linux: cp examples/CLAUDE.md demo-project/CLAUDE.md
+저장소 맨 위 폴더에서 실행합니다.
+
+[명령] 예시 파일 복사 (Windows)
+copy examples\CLAUDE.md demo-project\CLAUDE.md
+
+[명령] 예시 파일 복사 (macOS, Linux)
+cp examples/CLAUDE.md demo-project/CLAUDE.md
 
 Codex라면 이름만 AGENTS.md로 바꿔 복사합니다.
 

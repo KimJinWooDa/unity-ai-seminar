@@ -32,9 +32,11 @@ state가 ready이면 연결된 것입니다.
 ready가 아니면 에디터 Console에 컴파일 오류가 있는지 봅니다.
 
 
-[명령] AI에게 Unity CLI 쓰는 법 알려 주기
+[명령] AI에게 Unity CLI 쓰는 법 알려 주기 (Claude Code)
 unity skill install claude-code
-(Codex라면) unity skill install codex
+
+[명령] AI에게 Unity CLI 쓰는 법 알려 주기 (Codex)
+unity skill install codex
 
 
 [명령] 직접 읽고, 바꾸고, 캡처해 보기
@@ -51,7 +53,11 @@ unity command capture game_view --help
 
 
 [참고] MCP로 연결하고 싶다면
+
+[명령] Claude Code에 Unity MCP 등록
 unity mcp configure claude-code
-(목록 보기) unity mcp configure --list
+
+[명령] 등록할 수 있는 AI 앱 목록 보기
+unity mcp configure --list
 
 다음: 02-창-만들기.txt

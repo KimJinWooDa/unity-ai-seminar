@@ -7,14 +7,19 @@
 SKILL.md 맨 위의 description을 보고 AI가 언제 이 스킬을 쓸지 정합니다.
 
 
-[명령] 예시 스킬 복사 (저장소 맨 위에서)
-Claude Code
-  Windows:      xcopy /E /I examples\skills\quest-tris demo-project\.claude\skills\quest-tris
-  macOS, Linux: mkdir -p demo-project/.claude/skills && cp -r examples/skills/quest-tris demo-project/.claude/skills/
+저장소 맨 위 폴더에서 실행합니다. 쓰는 AI CLI와 운영체제에 맞는 칸 하나만 복사합니다.
 
-Codex
-  Windows:      xcopy /E /I examples\skills\quest-tris demo-project\.agents\skills\quest-tris
-  macOS, Linux: mkdir -p demo-project/.agents/skills && cp -r examples/skills/quest-tris demo-project/.agents/skills/
+[명령] 예시 스킬 복사 (Claude Code, Windows)
+xcopy /E /I examples\skills\quest-tris demo-project\.claude\skills\quest-tris
+
+[명령] 예시 스킬 복사 (Claude Code, macOS, Linux)
+mkdir -p demo-project/.claude/skills && cp -r examples/skills/quest-tris demo-project/.claude/skills/
+
+[명령] 예시 스킬 복사 (Codex, Windows)
+xcopy /E /I examples\skills\quest-tris demo-project\.agents\skills\quest-tris
+
+[명령] 예시 스킬 복사 (Codex, macOS, Linux)
+mkdir -p demo-project/.agents/skills && cp -r examples/skills/quest-tris demo-project/.agents/skills/
 
 복사한 뒤 AI CLI를 다시 켜야 새 스킬을 읽습니다.
 
