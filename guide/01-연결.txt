@@ -1,6 +1,7 @@
 01. 유니티와 AI 연결
 
 Unity CLI를 설치하고, 에디터가 명령을 받는지 확인합니다.
+[명령] 아래 줄을 복사해 터미널에 붙여 넣습니다. 직접 타이핑하지 않습니다.
 
 
 [명령] Unity CLI 설치 (Windows PowerShell)
@@ -18,8 +19,10 @@ cd demo-project
 unity open .
 
 에디터가 뜨면 Assets/Scenes/SurgicalRoom.unity를 엽니다.
-demo-project에는 com.unity.pipeline 패키지가 이미 들어 있습니다.
-내 프로젝트에서 할 때는 먼저 unity pipeline install을 실행합니다.
+demo-project에는 Pipeline 패키지가 이미 들어 있습니다.
+
+[명령] 내 프로젝트에서 할 때만: Pipeline 패키지 넣기
+unity pipeline install
 
 
 [명령] 연결 확인
@@ -40,10 +43,10 @@ unity command gameobject set_active --target "/Cart/Skull_Scan_Raw (1)" --active
 unity command capture game_view --source camera --output-path Screenshots/after.png
 
 Screenshots/after.png를 열면 카트 위 스캔 모델이 사라져 있습니다.
-되돌리기:
+[명령] 되돌리기
 unity command gameobject set_active --target "/Cart/Skull_Scan_Raw (1)" --active true
 
-명령마다 쓸 수 있는 값은 --help로 봅니다.
+[명령] 명령마다 쓸 수 있는 값 보기
 unity command capture game_view --help
 
 
