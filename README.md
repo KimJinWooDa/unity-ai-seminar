@@ -4,15 +4,15 @@
 
 ## 시연 순서
 
-| 강의자료 | 시연 | 예제 |
+| 강의자료 | 시연 | 예제와 GIF |
 |---|---|---|
-| 99쪽 | [00 프로젝트 준비](guide/00-준비.txt) | [수술실 프로젝트](demo-project) (Unity 6000.3.28f1) |
-| 100~101쪽 | [01 Unity CLI로 모형 끄기](guide/01-연결.txt) | [수술실 씬](demo-project/Assets/Scenes/SurgicalRoom.unity) |
+| 99쪽 | [00 프로젝트 준비](guide/00-준비.txt) | [수술실 프로젝트](demo-project) (Unity 6000.3.28f1)<br>[Unity CLI 설치](docs/gif/01-install.gif) / [버전 확인](docs/gif/02-version.gif) |
+| 100~101쪽 | [01 수술실 씬 열고 모형 찾기](guide/01-연결.txt) | [수술실 씬](demo-project/Assets/Scenes/SurgicalRoom.unity)<br>[Codex 스킬 설치](docs/gif/03-codex.gif) |
 | 102쪽 | [02 물체 갤러리 만들기](guide/02-창-만들기.txt) | [기본 창](answer/02-ObjectGallery.cs) |
-| 103쪽 | [03 검색과 복사본 표시](guide/03-창-다듬기.txt) | [검색 기능을 추가한 창](answer/03-ObjectGallery.cs) |
-| 104쪽 | [04 목표 기기와 씬 저장 규칙](guide/04-지시-파일.txt) | [CLAUDE.md](examples/CLAUDE.md) |
-| 105쪽 | [05 quest-tris 스킬 설치](guide/05-스킬-만들기.txt) | [SKILL.md](examples/skills/quest-tris/SKILL.md) |
-| 106~107쪽 | [06 삼각형 수 비교](guide/06-스킬로-확인.txt) | [ScanModel.cs](demo-project/Assets/Demo/ScanModel.cs) |
+| 103쪽 | [03 검색과 복사본 표시](guide/03-창-다듬기.txt) | [검색 기능을 추가한 창](answer/03-ObjectGallery.cs)<br>[카트 찾기](docs/gif/103-selection.gif) / [검색](docs/gif/109-search.gif) |
+| 104쪽 | [04 목표 기기와 씬 저장 규칙](guide/04-지시-파일.txt) | [CLAUDE.md](examples/CLAUDE.md)<br>[Quest 2와 3](docs/gif/104-quest.gif) |
+| 105쪽 | [05 quest-tris 스킬 설치](guide/05-스킬-만들기.txt) | [SKILL.md](examples/skills/quest-tris/SKILL.md)<br>[복사본 끄기](docs/gif/105-copy.gif) |
+| 106~107쪽 | [06 삼각형 수 비교](guide/06-스킬로-확인.txt) | [ScanModel.cs](demo-project/Assets/Demo/ScanModel.cs)<br>[두 실험과 복원](docs/gif/107-tris.gif) |
 
 `[명령]`은 터미널에, `[프롬프트]`는 Claude Code나 Codex 대화창에 붙여 넣습니다.
 

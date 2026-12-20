@@ -1,68 +1,41 @@
-01. 유니티와 터미널 연결하기
+01. 수술실 씬 열고 모형 찾기
 
-[명령] Unity CLI 설치 확인
+1. Unity Hub에서 Projects > Add > Add project from disk를 누릅니다.
+   압축을 푼 폴더 안에서 demo-project를 선택하고 Projects 목록에서 엽니다.
+
+2. 유니티의 Project 창에서 Assets > Scenes > SurgicalRoom.unity를 더블클릭합니다.
+
+3. demo-project 폴더에서 터미널을 엽니다. Windows에서는 탐색기 주소창에 powershell을 입력하고 Enter를 누릅니다.
+
 unity --version
 
-버전이 나오면 바로 [프로젝트 열기]로 넘어가세요.
-명령을 찾을 수 없을 때만 운영체제에 맞는 설치 명령을 실행합니다.
-설치 안내  https://docs.unity.com/en-us/unity-cli/use-unity-cli
-
-[명령] Windows PowerShell
-Invoke-RestMethod https://unity.com/install.ps1 | Invoke-Expression
-
-[명령] macOS 또는 Linux
-curl -fsSL https://unity.com/install.sh | bash
-
-설치가 끝나면 README.md와 demo-project가 있는 폴더에서 터미널을 다시 여세요.
-
-[프로젝트 열기]
+버전이 나오면 아래 명령으로 Codex용 Unity Pipeline 스킬을 설치합니다.
+unity 명령을 찾을 수 없으면 맨 아래 [Unity CLI 설치]를 먼저 진행하세요.
 
 [명령]
-cd demo-project
-unity open .
-
-Unity Pipeline 등 패키지 설치가 끝나면 유니티의 Project 창에서 Assets/Scenes/SurgicalRoom.unity를 더블 클릭하세요.
-이후 명령은 demo-project에서 실행합니다.
-
-[명령] 연결 확인
-unity status --project-path .
-
-프로젝트 경로가 demo-project로 끝나고 state가 ready인지 확인하세요.
-연결이 안 되면 Console에 컴파일 오류가 없는지, Package Manager에 Unity Pipeline이 있는지 살펴보세요.
-
-[명령] 열린 씬 확인
-unity command --project-path . scene list_open
-
-열린 씬 목록에는 Assets/Scenes/SurgicalRoom.unity 하나만 있어야 합니다.
-isLoaded와 isActive가 모두 true일 때만 진행합니다. 다른 씬이 열려 있으면 여기서 멈추세요.
-
-[Unity Pipeline 스킬 설치]
-
-Claude Code와 Codex 중 사용할 도구의 명령만 실행하세요. --local은 현재 프로젝트에만 설치하는 옵션입니다.
-
-[명령] Claude Code
-unity skill install claude-code --local --skill unity-pipeline
-
-[명령] Codex
 unity skill install codex --local --skill unity-pipeline
 
-[명령] ScanModel이 붙은 물체 찾기
-unity command --project-path . gameobject find --type ScanModel
+4. 같은 터미널에서 Codex를 실행합니다.
 
-물체 7개 중 3개는 이름에 _Raw가 붙어 있습니다. 이 중 카트 위 모형은 /Cart/Skull_Scan_Raw (1)입니다.
+[명령]
+codex
 
-[명령] 끄기 전 화면 저장
-unity command --project-path . capture game_view --source camera --output-path Screenshots/before.png
+5. Codex에 다음 요청을 입력합니다.
 
-[명령] 카트 위 복사본 끄기
-unity command --project-path . gameobject set_active --target "/Cart/Skull_Scan_Raw (1)" --active false
+[프롬프트]
+지금 열린 씬에서 삼각형이 가장 많은 모형 세 개를 찾아 줘. 각각 어디에 있는지, 삼각형이 몇 개인지도 알려 줘.
+[프롬프트 끝]
 
-[명령] 끈 뒤 화면 저장
-unity command --project-path . capture game_view --source camera --output-path Screenshots/after.png
+테이블과 카트에 있는 두개골 모형 두 개와 옆 테이블의 척추 모형은 각각 327,680 Tris입니다.
+같은 대화에서 02-창-만들기.txt로 이어갑니다.
 
-[명령] 화면 저장에 실패해도 복사본은 다시 켭니다.
-unity command --project-path . gameobject set_active --target "/Cart/Skull_Scan_Raw (1)" --active true
+[Unity CLI 설치]
 
-demo-project/Screenshots에서 before.png와 after.png를 열어 카트 위를 비교하세요.
-다시 켠 뒤에도 씬 이름에 별표(*)가 남을 수 있습니다. 바꾼 내용을 확인한 뒤 씬은 저장하지 마세요.
-02-창-만들기.txt도 같은 터미널에서 진행합니다.
+Windows PowerShell
+Invoke-RestMethod https://unity.com/install.ps1 | Invoke-Expression
+
+macOS 또는 Linux
+curl -fsSL https://unity.com/install.sh | bash
+
+설치가 끝나면 demo-project 폴더에서 터미널을 다시 열고 3번부터 진행하세요.
+https://docs.unity.com/en-us/unity-cli/use-unity-cli
