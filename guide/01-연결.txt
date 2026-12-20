@@ -38,7 +38,7 @@ isLoaded와 isActive가 모두 true일 때만 진행합니다. 다른 씬이 열
 
 [Unity Pipeline 스킬 설치]
 
-쓰는 도구에 맞춰 명령 하나만 고르세요. 지금 연 프로젝트에만 설치하도록 --local을 포함해 한 줄을 끝까지 복사합니다.
+Claude Code와 Codex 중 사용할 도구의 명령만 실행하세요. --local은 현재 프로젝트에만 설치하는 옵션입니다.
 
 [명령] Claude Code
 unity skill install claude-code --local --skill unity-pipeline
