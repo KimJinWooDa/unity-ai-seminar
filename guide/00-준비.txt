@@ -1,63 +1,24 @@
 00. 수술실 프로젝트 준비
 
-[Unity 설치]
+1. Unity Hub에서 Unity 6000.3.28f1을 설치합니다.
+   https://unity.com/releases/editor/whats-new/6000.3.28f1
 
-Unity Hub에 로그인한 뒤 Unity 6000.3.28f1을 설치합니다.
-https://unity.com/releases/editor/whats-new/6000.3.28f1
+2. 터미널에서 운영체제에 맞는 한 줄을 실행해 Codex CLI를 설치합니다.
 
-예제 코드만 사용할 때는 [ZIP으로 받기]로 넘어가세요.
-
-[AI에게 설치 명령 묻기]
-
-[질문] ChatGPT나 Claude 웹 대화창
-Claude Code나 Codex CLI를 설치하려고 해.
-어느 걸 쓸지, 운영체제랑 터미널은 뭔지 먼저 물어봐 줘.
-내가 답하면 공식 문서 링크랑 설치 명령을 알려 줘. 버전 확인 명령은 따로 적어 줘.
-[질문 끝]
-
-답변을 공식 문서와 대조한 뒤 사용할 도구와 운영체제에 맞는 설치 명령 한 줄만 실행하세요.
-
-[Claude Code]
-https://code.claude.com/docs/en/quickstart
-
-[명령] Windows PowerShell
-irm https://claude.ai/install.ps1 | iex
-
-[명령] macOS 또는 Linux
-curl -fsSL https://claude.ai/install.sh | bash
-
-[명령] 새 터미널에서 설치 확인
-claude --version
-
-[Codex CLI]
-https://developers.openai.com/codex/cli/
-
-[명령] Windows PowerShell
+Windows PowerShell
 powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
 
-[명령] macOS 또는 Linux
+macOS 또는 Linux
 curl -fsSL https://chatgpt.com/codex/install.sh | sh
 
-[명령] 새 터미널에서 설치 확인
+3. 프로젝트 압축을 풀고 README.md와 demo-project가 있는 폴더에서 새 터미널을 엽니다.
+   프로젝트 받기  https://github.com/KimJinWooDa/unity-ai-seminar/archive/refs/heads/main.zip
+
+4. 첫 줄로 버전을 확인하고 두 번째 줄로 ChatGPT 계정에 로그인합니다.
+
 codex --version
+codex login
 
-터미널에서 claude 또는 codex를 처음 실행할 때 로그인하세요.
+5. 터미널은 그대로 두고 guide/01-연결.txt를 엽니다.
 
-[ZIP으로 받기]
-
-강의 ZIP은 압축을 풀고 unity-ai-seminar 폴더를 엽니다.
-GitHub에서 Code > Download ZIP으로 받았다면 압축을 풀고 unity-ai-seminar-main 폴더를 엽니다.
-README.md와 demo-project가 있는 폴더에서 터미널을 여세요.
-
-ZIP으로 받았다면 Git 설치와 다음 두 줄은 건너뛰세요.
-
-[명령] Git으로 받기
-git clone https://github.com/KimJinWooDa/unity-ai-seminar.git
-cd unity-ai-seminar
-
-[AI로 창을 만들 때]
-01-연결.txt를 열고 [명령] 아래의 줄을 터미널에 붙여 넣습니다.
-
-[AI 없이 예제 코드로 볼 때]
-Unity Hub에 demo-project 폴더를 추가해 연 뒤 Project 창에서 Assets/Scenes/SurgicalRoom.unity를 더블 클릭합니다.
-02와 03의 [예제 코드]로 창을 만든 뒤 06의 [직접 비교할 때]로 넘어갑니다.
+Codex CLI 공식 문서  https://developers.openai.com/codex/cli/
