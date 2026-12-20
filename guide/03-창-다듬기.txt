@@ -1,33 +1,50 @@
 03. 갤러리에서 복사본 찾기
 
-AI 없이 진행하려면 [예제 코드]로 넘어가세요.
+02에서 쓰던 Codex 대화에 아래 요청을 붙여 넣거나 [예제 코드]를 사용하세요.
 
 [Prompt]
-방금 만든 물체 갤러리에 이름 검색을 추가해 줘.
-검색 결과가 몇 개인지 전체 물체 수와 구분해서 적어 줘. Tris 합계는 Scene 전체 기준으로 보고 싶어.
-검색 결과가 0개면 ‘검색 결과가 없어요’라고 표시해 줘.
+물체 갤러리를 아래처럼 바꿔 줘.
+기존 기능과 파일명은 유지하고 Scene은 그대로 둬.
 
-Skull_Scan_Raw와 Skull_Scan_Raw (1)처럼 이름 뒤에 괄호로 묶은 숫자만 붙은 물체가 있어.
-원본과 Tris까지 같을 때만 번호가 붙은 쪽에 ‘복사본’이라고 표시해 줘.
-긴 이름은 중간을 줄여서 끝의 번호를 남기고 마우스를 올리면 전체 경로를 보여 줘.
+1. 이름 검색
+GameObject 이름으로 카드를 찾을 수 있게 검색란을 추가해 줘.
+검색 결과 수와 전체 물체 수를 구분해 줘.
+Tris 합계는 검색과 관계없이 Scene 전체 기준이야.
+일치하는 이름이 없으면 ‘검색 결과가 없어요’라고 표시해 줘.
 
-Editor Window 위쪽에 Quest 2와 Quest 3 중 하나를 고르는 칸을 넣어 줘.
-프레임당 Tris 참고 범위는 Quest 2가 75만~100만, Quest 3가 130만~180만이야.
-이 범위와 Scene 전체의 Tris 합계를 구분해서 표시하고 기기 성능은 판정하지 마.
-Scene 합계가 상한을 넘을 때만 Tris가 가장 많은 카드 세 장의 테두리와 Tris 숫자를 빨간색으로 표시해 줘.
-선택한 카드는 흰 테두리로 구분하고 Editor Window 오른쪽 위에 선택한 물체의 전체 경로를 보여 줘.
-이때 빨간색으로 표시한 Tris 숫자는 그대로 둬.
+2. 복사본 표시
+원본 이름 뒤에 괄호로 묶은 번호만 붙고 Tris까지 같을 때만 복사본이야.
+Skull_Scan_Raw와 Skull_Scan_Raw (1) 중 번호가 붙은 쪽에만 ‘복사본’이라고 표시해 줘.
+긴 이름은 가운데를 줄여 끝 번호를 남겨 줘.
+카드에 마우스를 올리면 전체 경로를 보여 줘.
 
-기존 기능과 파일 이름은 유지해 줘. Scene은 그대로 두고 Quest 2를 고른 뒤
-Skull_Scan_Raw (1)을 선택한 화면을 캡처해 줘.
+3. 기기별 참고 범위
+Editor Window 위쪽에서 기기를 고르면 프레임당 Tris 참고 범위를 보여 줘.
+- Quest 2  75만~100만 Tris
+- Quest 3  130만~180만 Tris
+Scene 합계는 따로 표시하고 이 값으로 기기 성능을 판단하지 마.
+
+4. 카드 강조와 선택
+Scene 합계가 선택한 기기의 상한을 넘을 때만
+Tris가 가장 많은 카드 세 장의 테두리와 Tris 숫자를 빨간색으로 표시해 줘.
+선택한 카드는 테두리만 흰색으로 바꾸고 Tris 숫자의 색은 유지해 줘.
+Editor Window 오른쪽 위에 선택한 물체의 전체 경로를 보여 줘.
+
+Quest 2를 고르고 Skull_Scan_Raw (1)을 선택한 화면을 캡처해 줘.
 [Prompt 끝]
 
 [예제 코드]
+원본  answer/03-ObjectGallery.cs
+대상  demo-project/Assets/Editor/ObjectGallery.cs
 
-answer/03-ObjectGallery.cs와 demo-project/Assets/Editor/ObjectGallery.cs를 먼저 비교하세요.
-02와 03의 클래스 이름이 같아요. 02가 있던 자리에 03의 코드를 넣으세요.
-컴파일이 끝나면 Tools > 물체 갤러리에서 Skull을 검색해 보세요.
+02와 03의 클래스 이름이 같아요. 기존 코드와 비교한 뒤 03 코드로 교체하세요.
 
-참고 자료  https://developers.meta.com/horizon/documentation/unity/unity-perf/
+[결과 확인]
+컴파일이 끝나면 Tools > 물체 갤러리에서 Skull을 검색하세요.
+‘복사본’ 카드를 누르면 오른쪽 위에 경로가 보여요.
+/Cart/Skull_Scan_Raw (1)
+
+기기별 Tris 참고 범위
+https://developers.meta.com/horizon/documentation/unity/unity-perf/
 
 다음 → 04-지시-파일.txt

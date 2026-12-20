@@ -1,33 +1,37 @@
 05. quest-tris Skill 설치
 
-04에서 연 터미널에서 이어 가세요. README.md와 examples가 있는 폴더에서 실행하면 돼요.
-도구와 운영체제에 맞는 [명령] 하나만 골라 블록 전체를 실행하세요.
-이미 quest-tris가 있으면 덮어쓰지 말고 두 파일을 비교하세요.
-
-[명령] Claude Code, Windows PowerShell
-New-Item -ItemType Directory -Force demo-project\.claude\skills\quest-tris | Out-Null
-$dest = 'demo-project\.claude\skills\quest-tris\SKILL.md'
-if (Test-Path -LiteralPath $dest) {
-    Write-Warning "$dest 파일이 이미 있어요."
-} else {
-    Copy-Item -LiteralPath examples\skills\quest-tris\SKILL.md -Destination $dest
-}
-
-[명령] Claude Code, macOS 또는 Linux
-mkdir -p demo-project/.claude/skills/quest-tris
-cp -i examples/skills/quest-tris/SKILL.md demo-project/.claude/skills/quest-tris/SKILL.md
+04와 같은 폴더에서 시작하세요. README.md와 examples가 있는 곳이에요.
+도구와 운영체제에 맞는 [명령] 한 묶음만 실행하세요.
+SKILL.md가 있으면 두 파일을 비교하세요. 덮어쓸지 물으면 n을 입력하세요.
 
 [명령] Codex, Windows PowerShell
-New-Item -ItemType Directory -Force demo-project\.agents\skills\quest-tris | Out-Null
-$dest = 'demo-project\.agents\skills\quest-tris\SKILL.md'
+$skillDir = 'demo-project\.agents\skills\quest-tris'
+New-Item -ItemType Directory -Path $skillDir -Force | Out-Null
+$dest = Join-Path $skillDir 'SKILL.md'
 if (Test-Path -LiteralPath $dest) {
     Write-Warning "$dest 파일이 이미 있어요."
 } else {
-    Copy-Item -LiteralPath examples\skills\quest-tris\SKILL.md -Destination $dest
+    Copy-Item 'examples\skills\quest-tris\SKILL.md' $dest
 }
 
 [명령] Codex, macOS 또는 Linux
-mkdir -p demo-project/.agents/skills/quest-tris
-cp -i examples/skills/quest-tris/SKILL.md demo-project/.agents/skills/quest-tris/SKILL.md
+skill_dir=demo-project/.agents/skills/quest-tris
+mkdir -p "$skill_dir"
+cp -i examples/skills/quest-tris/SKILL.md "$skill_dir/SKILL.md"
+
+[명령] Claude Code, Windows PowerShell
+$skillDir = 'demo-project\.claude\skills\quest-tris'
+New-Item -ItemType Directory -Path $skillDir -Force | Out-Null
+$dest = Join-Path $skillDir 'SKILL.md'
+if (Test-Path -LiteralPath $dest) {
+    Write-Warning "$dest 파일이 이미 있어요."
+} else {
+    Copy-Item 'examples\skills\quest-tris\SKILL.md' $dest
+}
+
+[명령] Claude Code, macOS 또는 Linux
+skill_dir=demo-project/.claude/skills/quest-tris
+mkdir -p "$skill_dir"
+cp -i examples/skills/quest-tris/SKILL.md "$skill_dir/SKILL.md"
 
 다음 → 06-스킬로-확인.txt
