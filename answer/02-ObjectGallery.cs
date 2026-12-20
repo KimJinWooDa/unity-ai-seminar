@@ -62,7 +62,7 @@ public class ObjectGallery : EditorWindow
         thumbnails.Clear();
     }
 
-    // 창에 포커스가 없어도 CLI로 바뀐 상태와 메시 확인
+    // Editor Window에 포커스가 없어도 CLI로 바뀐 상태와 Mesh 확인
     void CheckForChanges()
     {
         double now = EditorApplication.timeSinceStartup;
@@ -175,7 +175,7 @@ public class ObjectGallery : EditorWindow
         var small = new GUIStyle(EditorStyles.label) { fontSize = 12, normal = { textColor = Muted } };
         GUI.Label(new Rect(rect.x, rect.y, 200, 18), "전체 물체", small);
         GUI.Label(new Rect(rect.x, rect.y + 18, 200, 34), items.Count.ToString("N0"), big);
-        GUI.Label(new Rect(rect.x + 170, rect.y, 240, 18), "씬 전체 Tris", small);
+        GUI.Label(new Rect(rect.x + 170, rect.y, 240, 18), "Scene 전체 Tris", small);
         GUI.Label(new Rect(rect.x + 170, rect.y + 18, 260, 34), totalTris.ToString("N0"), big);
     }
 
