@@ -12,12 +12,35 @@ public class ScanModel : MonoBehaviour
 
     Mesh mesh;
 
-    void OnEnable() => Build();
+    void OnEnable()
+    {
+        Build();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.update += ApplyPendingChanges;
+#endif
+    }
 
+#if UNITY_EDITOR
+    volatile bool rebuildRequested;
+
+    // OnValidate는 로딩 스레드에서도 호출될 수 있습니다.
     void OnValidate()
     {
-        if (isActiveAndEnabled) Build();
+        detail = System.Math.Clamp(detail, 1, 7);
+        roughness = System.Math.Clamp(roughness, 0f, 0.5f);
+        rebuildRequested = true;
     }
+
+    void ApplyPendingChanges()
+    {
+        if (rebuildRequested) Build();
+    }
+
+    void OnDisable()
+    {
+        UnityEditor.EditorApplication.update -= ApplyPendingChanges;
+    }
+#endif
 
     void OnDestroy()
     {
@@ -26,6 +49,9 @@ public class ScanModel : MonoBehaviour
 
     public void Build()
     {
+#if UNITY_EDITOR
+        rebuildRequested = false;
+#endif
         if (!mesh)
         {
             mesh = new Mesh { name = name + " (scan)", hideFlags = HideFlags.DontSave, indexFormat = IndexFormat.UInt32 };

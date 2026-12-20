@@ -1,31 +1,35 @@
-00. 준비
+00. 수술실 프로젝트 준비
 
-세미나 4교시 시연을 혼자 따라 하는 순서입니다.
-[명령]은 터미널에, [프롬프트]는 AI CLI(Claude Code, Codex 등)에 복사해 그대로 붙여 넣습니다.
-직접 타이핑하지 않습니다. 오타 하나로 명령이 실패합니다.
+세미나에서는 발표자가 시연합니다. 아래는 나중에 직접 해 보실 분을 위한 안내입니다.
 
+[설치]
 
-[필요한 것]
-1. Unity Hub와 Unity 6000.3 (시연은 6000.3.28f1로 했습니다)
-2. AI CLI 하나: Claude Code 또는 Codex
-3. Git
+Unity Hub에 로그인한 뒤 Unity 6000.3.28f1을 설치합니다.
+https://unity.com/releases/editor/whats-new/6000.3.28f1
 
+AI로 편집 창을 만들 때는 둘 중 하나만 설치하면 됩니다.
+터미널에서 claude 또는 codex를 처음 실행할 때 로그인하세요.
 
-[명령] 저장소 받기
+Claude Code  https://code.claude.com/docs/en/quickstart
+Codex CLI    https://developers.openai.com/codex/cli/
+
+시연 프로젝트의 모형만 사용하세요. 환자 정보나 미공개 연구 화면은 AI에 보내지 마세요.
+
+[ZIP으로 받기]
+
+강의 ZIP이 있으면 압축을 풉니다. GitHub에서는 Code > Download ZIP으로 받으면 됩니다.
+GitHub에서 받은 ZIP은 압축을 풀면 unity-ai-seminar-main 폴더가 나옵니다.
+README.md와 demo-project가 함께 보이는 폴더에서 터미널을 여세요.
+
+ZIP으로 받았다면 아래 명령은 건너뛰세요. Git은 이 명령으로 받을 때만 필요합니다.
+
+[명령] Git으로 받기
 git clone https://github.com/KimJinWooDa/unity-ai-seminar.git
 cd unity-ai-seminar
 
+[AI로 창을 만들 때]
+01-연결.txt를 열고 [명령] 아래의 줄을 터미널에 붙여 넣습니다.
 
-[폴더]
-guide/          지금 보고 있는 안내 파일
-demo-project/   시연에 쓴 유니티 프로젝트 (수술실 Scene 하나)
-examples/       지시 파일(CLAUDE.md)과 스킬 예시
-answer/         시연에서 AI가 만든 에디터 창 코드. 막히면 비교해 보세요.
-
-
-[demo-project]
-Assets/Scenes/SurgicalRoom.unity 하나만 있습니다.
-수술대, 기구 트레이, 장기 모형, 스캔 모델이 놓인 방입니다.
-스캔 모델 몇 개는 일부러 Tris를 많이 넣어 두었습니다.
-
-다음: 01-연결.txt
+[AI 없이 예제 코드로 볼 때]
+Unity Hub에 demo-project 폴더를 추가해 연 뒤 Project 창에서 Assets/Scenes/SurgicalRoom.unity를 더블 클릭합니다.
+02와 03의 [예제 코드]로 창을 만든 뒤 06에서 직접 비교합니다. 04와 05는 건너뜁니다.

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
-using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
 using UnityEngine;
 
 public class ObjectGallery : EditorWindow
@@ -11,7 +11,7 @@ public class ObjectGallery : EditorWindow
         public Renderer renderer;
         public Mesh mesh;
         public string name;
-        public string parent;
+        public string path;
         public int tris;
     }
 
@@ -21,6 +21,7 @@ public class ObjectGallery : EditorWindow
     Vector2 scroll;
     int totalTris;
     int signature;
+    double nextCheck;
 
     const float CardWidth = 168f;
     const float CardHeight = 222f;
@@ -36,38 +37,65 @@ public class ObjectGallery : EditorWindow
         var window = GetWindow<ObjectGallery>();
         window.titleContent = new GUIContent("물체 갤러리");
         window.minSize = new Vector2(760, 520);
+        window.Refresh();
     }
 
     void OnEnable()
     {
-        EditorApplication.hierarchyChanged += Refresh;
-        EditorSceneManager.sceneOpened += OnSceneOpened;
+        EditorApplication.update += CheckForChanges;
         Selection.selectionChanged += Repaint;
         Refresh();
     }
 
     void OnDisable()
     {
-        EditorApplication.hierarchyChanged -= Refresh;
-        EditorSceneManager.sceneOpened -= OnSceneOpened;
+        EditorApplication.update -= CheckForChanges;
         Selection.selectionChanged -= Repaint;
-        foreach (var texture in thumbnails.Values) if (texture) DestroyImmediate(texture);
-        thumbnails.Clear();
+        ClearThumbnails();
         preview?.Cleanup();
         preview = null;
     }
 
-    void OnSceneOpened(UnityEngine.SceneManagement.Scene scene, OpenSceneMode mode) => Refresh();
-
-    void OnInspectorUpdate()
+    void ClearThumbnails()
     {
+        foreach (var texture in thumbnails.Values) if (texture) DestroyImmediate(texture);
+        thumbnails.Clear();
+    }
+
+    // 창에 포커스가 없어도 CLI로 바꾼 상태와 메시를 확인합니다.
+    void CheckForChanges()
+    {
+        double now = EditorApplication.timeSinceStartup;
+        if (now < nextCheck) return;
+        nextCheck = now + 0.2;
         if (Signature() != signature) Refresh();
+    }
+
+    static IEnumerable<Renderer> ActiveRenderers()
+    {
+        var scene = SceneManager.GetActiveScene();
+        if (!scene.IsValid() || !scene.isLoaded) yield break;
+        foreach (var root in scene.GetRootGameObjects())
+        {
+            if (!root.activeInHierarchy) continue;
+            foreach (var renderer in root.GetComponentsInChildren<Renderer>())
+                if (renderer is MeshRenderer || renderer is SkinnedMeshRenderer)
+                    yield return renderer;
+        }
+    }
+
+    static string PathOf(Transform node)
+    {
+        string path = "";
+        for (; node; node = node.parent) path = "/" + node.name + path;
+        return path;
     }
 
     void Refresh()
     {
         items.Clear();
-        foreach (var renderer in FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+        ClearThumbnails();
+        foreach (var renderer in ActiveRenderers())
         {
             var mesh = MeshOf(renderer);
             if (!mesh) continue;
@@ -76,7 +104,7 @@ public class ObjectGallery : EditorWindow
                 renderer = renderer,
                 mesh = mesh,
                 name = renderer.name,
-                parent = renderer.transform.parent ? renderer.transform.parent.name : "",
+                path = PathOf(renderer.transform),
                 tris = CountTris(mesh)
             });
         }
@@ -103,14 +131,35 @@ public class ObjectGallery : EditorWindow
 
     static int Signature()
     {
-        int hash = 17;
-        foreach (var renderer in FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+        var hash = new System.HashCode();
+        hash.Add(SceneManager.GetActiveScene().handle);
+        foreach (var renderer in ActiveRenderers())
         {
             var mesh = MeshOf(renderer);
-            hash = hash * 31 + renderer.GetInstanceID();
-            hash = hash * 31 + (mesh ? CountTris(mesh) : 0);
+            if (!mesh) continue;
+            hash.Add(renderer.GetInstanceID());
+            hash.Add(PathOf(renderer.transform));
+            hash.Add(mesh.GetInstanceID());
+            hash.Add(CountTris(mesh));
+            hash.Add(mesh.bounds);
+            hash.Add(renderer.transform.rotation);
+            hash.Add(renderer.transform.lossyScale);
         }
-        return hash;
+        return hash.ToHashCode();
+    }
+
+    // 너무 긴 이름은 중간을 줄여 끝의 번호를 남깁니다.
+    static string FitName(string text, GUIStyle style, float width)
+    {
+        if (style.CalcSize(new GUIContent(text)).x <= width) return text;
+        int suffix = text.LastIndexOf(" (", System.StringComparison.Ordinal);
+        string tail = suffix > 0 && text.EndsWith(")") ? text.Substring(suffix) : "";
+        if (tail.Length == 0 || style.CalcSize(new GUIContent("…" + tail)).x > width - 36)
+            tail = text.Substring(System.Math.Max(0, text.Length - 5));
+        int n = text.Length - tail.Length;
+        while (n > 0 && style.CalcSize(new GUIContent(text.Substring(0, n) + "…" + tail)).x > width)
+            n--;
+        return text.Substring(0, n) + "…" + tail;
     }
 
     void OnGUI()
@@ -124,9 +173,9 @@ public class ObjectGallery : EditorWindow
     {
         var big = new GUIStyle(EditorStyles.boldLabel) { fontSize = 24, normal = { textColor = Color.white } };
         var small = new GUIStyle(EditorStyles.label) { fontSize = 12, normal = { textColor = Muted } };
-        GUI.Label(new Rect(rect.x, rect.y, 200, 18), "물체", small);
+        GUI.Label(new Rect(rect.x, rect.y, 200, 18), "전체 물체", small);
         GUI.Label(new Rect(rect.x, rect.y + 18, 200, 34), items.Count.ToString("N0"), big);
-        GUI.Label(new Rect(rect.x + 170, rect.y, 240, 18), "Tris 합계", small);
+        GUI.Label(new Rect(rect.x + 170, rect.y, 240, 18), "씬 전체 Tris", small);
         GUI.Label(new Rect(rect.x + 170, rect.y + 18, 260, 34), totalTris.ToString("N0"), big);
     }
 
@@ -148,6 +197,7 @@ public class ObjectGallery : EditorWindow
 
     void DrawCard(Item item, Rect card)
     {
+        if (!item.renderer || !item.mesh) return;
         var e = Event.current;
         if (e.type == EventType.MouseDown && e.button == 0 && card.Contains(e.mousePosition) && item.renderer)
         {
@@ -161,11 +211,12 @@ public class ObjectGallery : EditorWindow
         var image = new Rect(card.x, card.y, CardWidth, CardWidth);
         var texture = Thumbnail(item);
         if (texture) GUI.DrawTexture(image, texture, ScaleMode.ScaleToFit);
+        GUI.Label(card, new GUIContent("", item.path), GUIStyle.none);
         if (selected) Outline(card, Color.white, 2f);
 
         var name = new GUIStyle(EditorStyles.boldLabel) { fontSize = 13, clipping = TextClipping.Clip, normal = { textColor = Color.white } };
         var small = new GUIStyle(EditorStyles.label) { fontSize = 12, clipping = TextClipping.Clip, normal = { textColor = Muted } };
-        GUI.Label(new Rect(card.x + 10, image.yMax + 6, CardWidth - 20, 20), item.name, name);
+        GUI.Label(new Rect(card.x + 10, image.yMax + 6, CardWidth - 20, 20), new GUIContent(FitName(item.name, name, CardWidth - 20), item.path), name);
         GUI.Label(new Rect(card.x + 10, image.yMax + 27, CardWidth - 20, 18), item.tris.ToString("N0") + " Tris", small);
     }
 
@@ -180,7 +231,7 @@ public class ObjectGallery : EditorWindow
     Texture2D Thumbnail(Item item)
     {
         var materials = item.renderer ? item.renderer.sharedMaterials : new Material[0];
-        string key = item.mesh.GetInstanceID() + "/" + item.tris + "/" + item.renderer.transform.lossyScale + "/" + string.Join(",", materials.Select(m => m ? m.GetInstanceID() : 0));
+        string key = item.mesh.GetInstanceID() + "/" + item.tris + "/" + item.renderer.transform.lossyScale + "/" + item.renderer.transform.rotation + "/" + string.Join(",", materials.Select(m => m ? m.GetInstanceID() : 0));
         if (thumbnails.TryGetValue(key, out var cached) && cached) return cached;
 
         if (preview == null) preview = new PreviewRenderUtility();

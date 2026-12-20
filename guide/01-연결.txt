@@ -1,63 +1,68 @@
-01. 유니티와 AI 연결
+01. 유니티와 터미널 연결하기
 
-Unity CLI를 설치하고, 에디터가 명령을 받는지 확인합니다.
-명령은 [명령] 표시 바로 아래 줄을 복사해 터미널에 붙여 넣습니다. 직접 타이핑하지 않습니다.
-
-
-[명령] Unity CLI 설치 (Windows PowerShell)
-irm https://public-cdn.cloud.unity3d.com/hub/prod/cli/install.ps1 | iex
-
-[명령] Unity CLI 설치 (macOS, Linux)
-curl -fsSL https://public-cdn.cloud.unity3d.com/hub/prod/cli/install.sh | bash
-
-[명령] 설치 확인. 새 터미널을 열고 실행합니다.
+[명령] Unity CLI 설치 확인
 unity --version
 
+버전이 나오면 바로 [프로젝트 열기]로 넘어가세요.
+명령을 찾을 수 없을 때만 운영체제에 맞는 설치 명령을 실행합니다.
+설치 안내  https://docs.unity.com/en-us/unity-cli/use-unity-cli
 
-[명령] demo-project 폴더로 들어가 프로젝트 열기
+[명령] Windows PowerShell
+Invoke-RestMethod https://unity.com/install.ps1 | Invoke-Expression
+
+[명령] macOS 또는 Linux
+curl -fsSL https://unity.com/install.sh | bash
+
+설치가 끝나면 README.md와 demo-project가 있는 폴더에서 터미널을 다시 여세요.
+
+[프로젝트 열기]
+
+[명령]
 cd demo-project
 unity open .
 
-에디터가 뜨면 Assets/Scenes/SurgicalRoom.unity를 엽니다.
-demo-project에는 Pipeline 패키지가 이미 들어 있습니다.
-
-[명령] 내 프로젝트에서 할 때만: Pipeline 패키지 넣기
-unity pipeline install
-
+Unity Pipeline 등 패키지 설치가 끝나면 유니티의 Project 창에서 Assets/Scenes/SurgicalRoom.unity를 더블 클릭하세요.
+이후 명령은 demo-project에서 실행합니다.
 
 [명령] 연결 확인
-unity status
+unity status --project-path .
 
-state가 ready이면 연결된 것입니다.
-ready가 아니면 에디터 Console에 컴파일 오류가 있는지 봅니다.
+프로젝트 경로가 demo-project로 끝나고 state가 ready인지 확인하세요.
+연결이 안 되면 Console에 컴파일 오류가 없는지, Package Manager에 Unity Pipeline이 있는지 살펴보세요.
 
+[명령] 열린 씬 확인
+unity command --project-path . scene list_open
 
-[명령] AI에게 Unity CLI 쓰는 법 알려 주기 (Claude Code)
-unity skill install claude-code
+열린 씬 목록에는 Assets/Scenes/SurgicalRoom.unity 하나만 있어야 합니다.
+isLoaded와 isActive가 모두 true일 때만 진행합니다. 다른 씬이 열려 있으면 여기서 멈추세요.
 
-[명령] AI에게 Unity CLI 쓰는 법 알려 주기 (Codex)
-unity skill install codex
+[Unity Pipeline 스킬 설치]
 
+쓰는 도구에 맞춰 명령 하나만 고르세요. 지금 연 프로젝트에만 설치하도록 --local을 포함해 한 줄을 끝까지 복사합니다.
 
-[명령] 직접 읽고, 바꾸고, 캡처해 보기
-unity command gameobject find --type ScanModel
-unity command gameobject set_active --target "/Cart/Skull_Scan_Raw (1)" --active false
-unity command capture game_view --source camera --output-path Screenshots/after.png
+[명령] Claude Code
+unity skill install claude-code --local --skill unity-pipeline
 
-Screenshots/after.png를 열면 카트 위 스캔 모델이 사라져 있습니다.
-[명령] 되돌리기
-unity command gameobject set_active --target "/Cart/Skull_Scan_Raw (1)" --active true
+[명령] Codex
+unity skill install codex --local --skill unity-pipeline
 
-[명령] 명령마다 쓸 수 있는 값 보기
-unity command capture game_view --help
+[명령] ScanModel이 붙은 물체 찾기
+unity command --project-path . gameobject find --type ScanModel
 
+물체 7개 중 3개는 이름에 _Raw가 붙어 있습니다. 이 중 카트 위 모형은 /Cart/Skull_Scan_Raw (1)입니다.
 
-[참고] MCP로 연결하고 싶다면
+[명령] 끄기 전 화면 저장
+unity command --project-path . capture game_view --source camera --output-path Screenshots/before.png
 
-[명령] Claude Code에 Unity MCP 등록
-unity mcp configure claude-code
+[명령] 카트 위 복사본 끄기
+unity command --project-path . gameobject set_active --target "/Cart/Skull_Scan_Raw (1)" --active false
 
-[명령] 등록할 수 있는 AI 앱 목록 보기
-unity mcp configure --list
+[명령] 끈 뒤 화면 저장
+unity command --project-path . capture game_view --source camera --output-path Screenshots/after.png
 
-다음: 02-창-만들기.txt
+[명령] 화면 저장에 실패해도 복사본은 다시 켭니다.
+unity command --project-path . gameobject set_active --target "/Cart/Skull_Scan_Raw (1)" --active true
+
+demo-project/Screenshots에서 before.png와 after.png를 열어 카트 위를 비교하세요.
+다시 켠 뒤에도 씬 이름에 별표(*)가 남을 수 있습니다. 바꾼 내용을 확인한 뒤 씬은 저장하지 마세요.
+02-창-만들기.txt도 같은 터미널에서 진행합니다.

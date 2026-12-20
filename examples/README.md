@@ -1,18 +1,22 @@
-# 예시 파일
+# 지시 파일과 스킬
 
-| 파일 | 내용 |
+[CLAUDE.md](CLAUDE.md)에는 목표 기기인 Meta Quest 2와 씬 저장 규칙을 적었습니다. [04 지시 파일](../guide/04-지시-파일.txt)에서 이 파일을 `demo-project`에 복사할 때 Codex CLI를 쓴다면 이름을 `AGENTS.md`로 바꿉니다.
+
+[quest-tris/SKILL.md](skills/quest-tris/SKILL.md)에는 두 실험을 어떤 순서로 하고 값을 어떻게 되돌릴지 적었습니다. [05 스킬 만들기](../guide/05-스킬-만들기.txt)에서 파일을 복사했다면 `demo-project`에서 Claude Code나 Codex를 다시 실행한 뒤 [06 스킬로 확인](../guide/06-스킬로-확인.txt)의 비교 요청을 입력하세요.
+
+## 참고 자료
+
+| 내용 | 문서 |
 |---|---|
-| CLAUDE.md | demo-project용 지시 파일. Codex에서는 이름을 AGENTS.md로 바꿔 씁니다. |
-| skills/quest-tris/SKILL.md | 물체 갤러리로 무거운 물체를 찾고, Tris 합계를 Quest 권장 범위에 맞추는 방법을 시험해 보고하는 스킬 |
+| `/init`으로 지시 파일 초안 만들기 | [Claude Code](https://code.claude.com/docs/en/memory), [Codex](https://developers.openai.com/codex/cli/slash-commands/) |
+| 프로젝트 지시 파일을 읽는 순서 | [AGENTS.md](https://agents.md/), [Codex의 적용 순서](https://developers.openai.com/codex/guides/agents-md/) |
+| 스킬 저장 위치와 직접 호출하는 방법 | [Claude Code](https://code.claude.com/docs/en/skills), [Codex CLI](https://developers.openai.com/codex/skills/) |
+| 유니티 에디터에 명령 보내기 | [Unity Pipeline](https://docs.unity.com/en-us/unity-cli/unity-pipeline/unity-pipeline-package), [열린 씬 목록 조회](https://docs.unity3d.com/Packages/com.unity.pipeline@1.1/manual/commands/scenes.html#scene-list_open) |
 
-## 지시 파일과 스킬을 만들 때 도움이 되는 것
+## 강의에서 소개한 도구
 
-| 이름 | 어디에 | 하는 일 | 라이선스 |
-|---|---|---|---|
-| /init | Claude Code, Codex | 프로젝트를 읽고 CLAUDE.md, AGENTS.md 초안을 만듭니다. | 내장 명령 |
-| AGENTS.md | https://agents.md | 여러 AI 도구가 함께 읽는 지시 파일 형식 | 공개 형식 |
-| skill-creator | https://github.com/anthropics/skills | 스킬을 만들고 고친 뒤 잘 불리는지 시험합니다. | Apache 2.0 |
-| brainstorming, writing-skills | https://github.com/obra/superpowers | 만들기 전에 질문으로 원하는 것을 정리하고, 스킬 쓰는 법을 안내합니다. | MIT |
-| unity-agent-plugin | https://github.com/Unity-Technologies/unity-agent-plugin | 유니티 작업용 스킬 묶음 | Unity Companion License |
-
-설치하기 전에 SKILL.md를 직접 열어 무엇을 하는지 읽어 보세요.
+| 도구 | 라이선스 |
+|---|---|
+| [Anthropic의 skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) | [Apache 2.0](https://github.com/anthropics/skills/blob/main/skills/skill-creator/LICENSE.txt) |
+| [Superpowers의 brainstorming](https://github.com/obra/superpowers/tree/main/skills/brainstorming) | [MIT](https://github.com/obra/superpowers/blob/main/LICENSE) |
+| [유니티 공식 unity-agent-plugin](https://github.com/Unity-Technologies/unity-agent-plugin) | [Unity Companion License](https://github.com/Unity-Technologies/unity-agent-plugin/blob/main/LICENSE.md) |
