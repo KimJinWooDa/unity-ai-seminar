@@ -12,7 +12,6 @@ macOS 또는 Linux
 curl -fsSL https://chatgpt.com/codex/install.sh | sh
 
 3. 프로젝트 압축을 풀고 README.md와 demo-project가 있는 폴더에서 새 터미널을 엽니다.
-   프로젝트 받기  https://github.com/KimJinWooDa/unity-ai-seminar/archive/refs/heads/main.zip
 
 4. 첫 줄로 버전을 확인하고 두 번째 줄로 ChatGPT 계정에 로그인합니다.
 
