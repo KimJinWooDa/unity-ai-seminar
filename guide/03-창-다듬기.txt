@@ -5,7 +5,7 @@ AI 없이 진행하려면 [예제 코드]로 넘어가세요.
 [프롬프트]
 방금 만든 물체 갤러리에 이름 검색을 추가해 줘.
 검색 결과가 몇 개인지 전체 물체 수와 구분해서 적어 줘. Tris 합계는 씬 전체 기준으로 보고 싶어.
-검색 결과가 0개면 ‘검색 결과가 없습니다’라고 표시해 줘.
+검색 결과가 0개면 ‘검색 결과가 없어요’라고 표시해 줘.
 
 Skull_Scan_Raw와 Skull_Scan_Raw (1)처럼 이름 뒤에 괄호로 묶은 숫자만 붙은 물체가 있어.
 원본과 Tris까지 같을 때만 번호가 붙은 쪽에 ‘복사본’이라고 표시해 줘.
@@ -25,7 +25,7 @@ Skull_Scan_Raw (1)을 선택한 화면을 캡처해 줘.
 [예제 코드]
 
 answer/03-ObjectGallery.cs와 demo-project/Assets/Editor/ObjectGallery.cs를 먼저 비교하세요.
-02와 03의 클래스 이름이 같아서 02가 있던 자리에 03의 코드를 넣습니다.
-컴파일이 끝나면 Tools > 물체 갤러리를 엽니다.
+02와 03의 클래스 이름이 같아요. 02가 있던 자리에 03의 코드를 넣으세요.
+컴파일이 끝나면 Tools > 물체 갤러리에서 Skull을 검색해 보세요.
 
 참고 자료  https://developers.meta.com/horizon/documentation/unity/unity-perf/

@@ -1,6 +1,6 @@
 02. 물체 갤러리 만들기
 
-SurgicalRoom 씬을 열어 둔 채 01에서 사용한 Codex 대화에 요청을 입력합니다.
+SurgicalRoom 씬을 열어 둔 채 01에서 쓰던 Codex 대화에 아래 요청을 붙여 넣으세요.
 AI 없이 진행하려면 [예제 코드]로 넘어가세요.
 
 [프롬프트]
@@ -21,13 +21,14 @@ Assets/Editor/ObjectGallery.cs 하나에 작성하고 씬은 그대로 둬.
 
 AI가 창을 만들었다면 [결과 확인]으로 넘어가세요.
 demo-project/Assets 아래에 Editor 폴더가 없으면 만드세요.
-answer/02-ObjectGallery.cs를 복사해 demo-project/Assets/Editor/ObjectGallery.cs로 저장합니다.
-이미 만든 파일이 있다면 먼저 코드를 비교하세요. 두 파일을 같이 넣으면 안 됩니다.
+answer/02-ObjectGallery.cs를 복사해 demo-project/Assets/Editor/ObjectGallery.cs로 저장하세요.
+이미 파일이 있으면 먼저 코드를 비교하세요. 같은 클래스가 두 개면 컴파일 오류가 나요.
 
 [결과 확인]
 
-Tools > 물체 갤러리를 엽니다.
-물체 68개에 합계 1,129,104 Tris가 나오고 맨 앞 세 모형은 각각 327,680 Tris입니다.
+Tools > 물체 갤러리를 열어 숫자를 확인하세요.
+전체 68개, 합계 1,129,104 Tris
+맨 앞 세 모형은 각각 327,680 Tris
 
-두개골 카드를 번갈아 눌러 테이블과 카트에 있는 모형을 구분합니다.
-03-창-다듬기.txt는 같은 대화에서 이어갑니다.
+두개골 카드를 번갈아 누르면 테이블과 카트 중 어디에 있는 모형인지 보여요.
+03-창-다듬기.txt의 요청도 같은 대화에 입력하세요.

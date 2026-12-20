@@ -62,7 +62,7 @@ public class ObjectGallery : EditorWindow
         thumbnails.Clear();
     }
 
-    // 창에 포커스가 없어도 CLI로 바꾼 상태와 메시를 확인합니다.
+    // 창에 포커스가 없어도 CLI로 바뀐 상태와 메시 확인
     void CheckForChanges()
     {
         double now = EditorApplication.timeSinceStartup;
@@ -148,7 +148,7 @@ public class ObjectGallery : EditorWindow
         return hash.ToHashCode();
     }
 
-    // 너무 긴 이름은 중간을 줄여 끝의 번호를 남깁니다.
+    // 이름이 길어도 끝의 번호는 보이도록 중간만 생략
     static string FitName(string text, GUIStyle style, float width)
     {
         if (style.CalcSize(new GUIContent(text)).x <= width) return text;

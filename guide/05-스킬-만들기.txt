@@ -1,14 +1,14 @@
 05. quest-tris 스킬 설치
 
-04에서 연 터미널을 그대로 씁니다. 현재 폴더에 README.md와 examples가 있어야 합니다.
-도구와 운영체제에 맞는 [명령]을 하나 골라 해당 코드 전체를 실행하세요.
+04에서 연 터미널에서 이어 가세요. README.md와 examples가 있는 폴더에서 실행하면 돼요.
+도구와 운영체제에 맞는 [명령] 하나만 골라 블록 전체를 실행하세요.
 이미 quest-tris가 있으면 덮어쓰지 말고 두 파일을 비교하세요.
 
 [명령] Claude Code, Windows PowerShell
 New-Item -ItemType Directory -Force demo-project\.claude\skills\quest-tris | Out-Null
 $dest = 'demo-project\.claude\skills\quest-tris\SKILL.md'
 if (Test-Path -LiteralPath $dest) {
-    Write-Warning "$dest 파일이 이미 있습니다."
+    Write-Warning "$dest 파일이 이미 있어요."
 } else {
     Copy-Item -LiteralPath examples\skills\quest-tris\SKILL.md -Destination $dest
 }
@@ -21,7 +21,7 @@ cp -i examples/skills/quest-tris/SKILL.md demo-project/.claude/skills/quest-tris
 New-Item -ItemType Directory -Force demo-project\.agents\skills\quest-tris | Out-Null
 $dest = 'demo-project\.agents\skills\quest-tris\SKILL.md'
 if (Test-Path -LiteralPath $dest) {
-    Write-Warning "$dest 파일이 이미 있습니다."
+    Write-Warning "$dest 파일이 이미 있어요."
 } else {
     Copy-Item -LiteralPath examples\skills\quest-tris\SKILL.md -Destination $dest
 }

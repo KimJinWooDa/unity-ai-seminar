@@ -14,14 +14,14 @@
 | 105쪽 | [05 quest-tris 스킬 설치](guide/05-스킬-만들기.txt) | [SKILL.md](examples/skills/quest-tris/SKILL.md)<br>[복사본 끄기](docs/gif/105-copy.gif) |
 | 106~107쪽 | [06 삼각형 수 비교](guide/06-스킬로-확인.txt) | [ScanModel.cs](demo-project/Assets/Demo/ScanModel.cs)<br>[두 실험과 복원](docs/gif/107-tris.gif) |
 
-`[명령]`은 터미널에, `[프롬프트]`는 Claude Code나 Codex 대화창에 붙여 넣습니다.
+`[명령]`은 터미널에, `[프롬프트]`는 Claude Code나 Codex 대화창에 붙여 넣으세요.
 
 ## AI 없이 예제 코드로 실행
 
 [기본 창](answer/02-ObjectGallery.cs)이나 [검색 기능을 추가한 창](answer/03-ObjectGallery.cs) 중 하나만 `demo-project/Assets/Editor/ObjectGallery.cs`로 복사하세요.
-두 파일 모두 클래스 이름이 `ObjectGallery`라서 같이 넣으면 컴파일 오류가 납니다. 이미 만든 창이 있다면 복사하기 전에 코드를 비교하세요.
+두 파일의 클래스 이름이 모두 `ObjectGallery`라서 같이 넣으면 컴파일 오류가 나요. 이미 창을 만들었다면 복사하기 전에 코드를 비교하세요.
 
-두개골과 척추 모형은 [ScanModel.cs](demo-project/Assets/Demo/ScanModel.cs)로 만듭니다. `detail` 값이 클수록 표면을 잘게 나눕니다.
-갤러리 합계에는 카메라 밖 물체도 들어갑니다. Meta의 [기기별 참고 범위](https://developers.meta.com/horizon/documentation/unity/unity-perf/)는 한 프레임을 그릴 때의 삼각형 수입니다.
+[ScanModel.cs](demo-project/Assets/Demo/ScanModel.cs)의 `detail` 값을 높일수록 두개골과 척추 모형의 표면이 더 잘게 나뉘어요.
+갤러리는 카메라 밖의 물체까지 합산해요. Meta의 [기기별 참고 범위](https://developers.meta.com/horizon/documentation/unity/unity-perf/)는 한 프레임에 그리는 삼각형 수를 기준으로 봐야 해요.
 
 [지시 파일과 스킬 참고 자료](examples/README.md)
