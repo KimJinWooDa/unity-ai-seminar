@@ -30,8 +30,6 @@ if (Test-Path -LiteralPath $dest) {
 [명령] Codex, macOS 또는 Linux
 cp -i examples/CLAUDE.md demo-project/AGENTS.md
 
-05-스킬-만들기.txt도 같은 터미널에서 이어 가세요.
-
 [직접 작성할 때]
 
 파일을 복사했다면 이 부분은 건너뛰세요.
@@ -42,3 +40,6 @@ demo-project에서 Claude Code나 Codex를 열고 /init을 입력하면 지시 �
 비교가 끝나면 값을 원래대로 돌려줘.
 씬을 저장하기 전에는 어느 물체의 무슨 값을 바꿨는지 알려 주고 내 허락을 받아 줘.
 [프롬프트 끝]
+
+다음 → 05-스킬-만들기.txt
+README.md와 examples가 있는 폴더의 터미널에서 이어 가세요.

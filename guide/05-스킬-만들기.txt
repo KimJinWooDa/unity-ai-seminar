@@ -29,3 +29,5 @@ if (Test-Path -LiteralPath $dest) {
 [명령] Codex, macOS 또는 Linux
 mkdir -p demo-project/.agents/skills/quest-tris
 cp -i examples/skills/quest-tris/SKILL.md demo-project/.agents/skills/quest-tris/SKILL.md
+
+다음 → 06-스킬로-확인.txt

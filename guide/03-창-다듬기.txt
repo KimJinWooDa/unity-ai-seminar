@@ -29,3 +29,5 @@ answer/03-ObjectGallery.cs와 demo-project/Assets/Editor/ObjectGallery.cs를 먼
 컴파일이 끝나면 Tools > 물체 갤러리에서 Skull을 검색해 보세요.
 
 참고 자료  https://developers.meta.com/horizon/documentation/unity/unity-perf/
+
+다음 → 04-지시-파일.txt

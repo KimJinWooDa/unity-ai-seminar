@@ -10,8 +10,8 @@
 
 unity --version
 
+unity 명령을 찾을 수 없으면 00-준비.txt의 2번을 확인한 뒤 터미널을 다시 여세요.
 버전이 나오면 아래 명령으로 Codex용 Unity Pipeline 스킬을 설치하세요.
-unity 명령을 찾을 수 없으면 맨 아래 [Unity CLI 설치]를 먼저 진행하세요.
 
 [명령]
 unity skill install codex --local --skill unity-pipeline
@@ -28,15 +28,6 @@ codex
 [프롬프트 끝]
 
 테이블과 카트에 두개골이 하나씩, 옆 테이블에 척추가 하나 있어요. 셋 다 327,680 Tris예요.
-이 대화를 열어 둔 채 02-창-만들기.txt로 넘어가세요.
 
-[Unity CLI 설치]
-
-Windows PowerShell
-Invoke-RestMethod https://unity.com/install.ps1 | Invoke-Expression
-
-macOS 또는 Linux
-curl -fsSL https://unity.com/install.sh | bash
-
-설치가 끝나면 demo-project 폴더에서 터미널을 다시 열고 3번부터 진행하세요.
-https://docs.unity.com/en-us/unity-cli/use-unity-cli
+다음 → 02-창-만들기.txt
+지금 쓰던 Codex 대화에 다음 요청을 입력하세요.
