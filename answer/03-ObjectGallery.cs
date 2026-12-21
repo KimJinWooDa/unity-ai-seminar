@@ -263,7 +263,7 @@ public class ObjectGallery : EditorWindow
         if (shown.Count == 0)
         {
             var empty = new GUIStyle(EditorStyles.boldLabel) { fontSize = 16, alignment = TextAnchor.MiddleCenter, normal = { textColor = Muted } };
-            GUI.Label(area, string.IsNullOrEmpty(search) ? "표시할 물체가 없어요" : "검색 결과가 없어요", empty);
+            GUI.Label(area, string.IsNullOrEmpty(search) ? "표시할 물체가 없습니다" : "검색 결과가 없습니다", empty);
             return;
         }
         int columns = Mathf.Max(1, Mathf.FloorToInt((area.width - 32 + Gap) / (CardWidth + Gap)));

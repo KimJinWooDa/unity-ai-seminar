@@ -1,34 +1,33 @@
 00. 수술실 프로젝트 준비
 
-1. Unity Hub에서 Unity 6000.3.28f1 설치
+[실습 파일]
+https://github.com/KimJinWooDa/unity-ai-seminar
+Code > Download ZIP을 선택하고 압축을 풉니다.
+README.md와 같은 위치에 demo-project, answer, guide 폴더가 있습니다.
+
+[Unity Editor]
+Unity Hub에서 실습에 사용한 6000.3.28f1을 설치합니다.
 https://unity.com/releases/editor/whats-new/6000.3.28f1
 
-2. Unity CLI 설치
+예제 코드로만 실습한다면 README.md의 ‘수술실 실습 시작하기’를 따릅니다.
 
-2번과 3번은 운영체제에 맞는 명령만 터미널에서 실행하세요.
-이미 설치한 도구는 건너뛰세요.
+[Codex로 실습할 때]
+아래 공식 안내에서 운영체제에 맞는 설치 방법을 선택합니다.
+이미 설치한 도구는 버전만 확인합니다.
 
-[명령] Windows PowerShell
-Invoke-RestMethod https://unity.com/install.ps1 | Invoke-Expression
+Unity CLI
+https://docs.unity.com/en-us/unity-cli/use-unity-cli
 
-[명령] macOS 또는 Linux
-curl -fsSL https://unity.com/install.sh | bash
+Codex CLI
+https://developers.openai.com/codex/cli/
 
-3. Codex CLI 설치
+새 터미널을 열고 두 명령에서 버전 번호가 나오는지 확인합니다.
 
-[명령] Windows PowerShell
-powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
-
-[명령] macOS 또는 Linux
-curl -fsSL https://chatgpt.com/codex/install.sh | sh
-
-4. 프로젝트 준비와 로그인
-
-압축을 풀고 README.md와 demo-project가 있는 폴더에서 새 터미널을 여세요.
-Codex 버전을 확인한 뒤 ChatGPT 계정으로 로그인하세요.
-
-[명령]
+unity --version
 codex --version
+
+Codex에 처음 로그인할 때는 아래 명령을 실행하고 화면 안내를 따릅니다.
+
 codex login
 
 다음 → 01-연결.txt

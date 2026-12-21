@@ -1,61 +1,63 @@
 ---
 name: quest-tris
-description: SurgicalRoom에서 카트 위 복사본을 끌 때와 세 모형의 detail을 낮출 때 삼각형 수가 얼마나 줄어드는지 비교해 달라는 요청에 사용
+description: SurgicalRoom에서 카트 위 두개골 복사본만 끈 경우와 두개골 두 개 및 척추 한 개의 detail을 낮춘 경우의 삼각형 수를 비교한다.
 ---
 
 # 수술실 모형의 삼각형 수 비교
 
-## 시작 전
+## 시작 조건
 
-목표 기기는 이 프로젝트의 CLAUDE.md 또는 AGENTS.md에서 확인하세요. 모든 명령은 `demo-project`에서 실행하세요.
+`demo-project`에서 실행한다. [프로젝트 규칙](../../../AGENTS.md)의 연결 확인 절차에 따라 경로와 `ready` 상태를 확인한다.
 
-1. `unity status --project-path .`로 프로젝트 경로와 ready 상태를 확인하세요. 경로나 상태가 맞지 않거나 Unity Editor가 Play Mode 또는 Batch Mode라면 여기서 멈추세요.
-2. `unity command --project-path . scene list_open`으로 열린 Scene을 조회하세요. 목록에 `Assets/Scenes/SurgicalRoom.unity` 하나만 있고 isLoaded와 isActive가 모두 true일 때만 진행하세요. 다른 Scene이 열려 있으면 알리고 멈추세요.
-3. isDirty가 true라면 저장하지 않은 변경이 있다고 알리고 계속할지 물어보세요. Scene은 저장하지 말고 열어 두세요.
+```sh
+unity command --project-path . editor status --format json
+unity command --project-path . scene list_open
+```
 
-## 처음 상태
+- `playMode`가 `stopped`이고 `Assets/Scenes/SurgicalRoom.unity` 하나만 열려 있어야 한다. `isLoaded`와 `isActive`는 모두 `true`여야 한다.
+- 시작 전 `isDirty`가 `true`면 저장하지 않은 변경이 있다고 알리고 계속할지 묻는다. Scene을 저장하거나 다시 열지 않는다.
 
-`unity command --project-path . gameobject find --type ScanModel`로 다음 세 경로를 찾으세요.
+## 대상과 기준값
+
+```sh
+unity command --project-path . gameobject find --type ScanModel
+unity command --project-path . scene get_hierarchy
+unity command --project-path . component get_properties --target "/Cart/Skull_Scan_Raw (1)" --type ScanModel
+```
+
+`ScanModel` 검색 결과 중 아래 세 경로만 사용한다. 마지막 명령의 `--target`을 바꿔 각각 조회한다. 세 경로가 한 번씩만 나오고 부모와 모형이 모두 켜져 있으며 `detail`이 각각 7일 때만 진행한다.
 
 - `/Cart/Skull_Scan_Raw (1)`
 - `/Scan_Table/Skull_Scan_Raw`
 - `/Side_Table/Spine_Scan_Raw`
 
-`unity command --project-path . scene get_hierarchy`로 모형과 부모 물체가 켜져 있는지 확인하세요. 아래 명령의 "경로" 자리에 각 물체의 실제 경로를 넣고 detail을 기록해 주세요. 세 물체가 모두 켜져 있고 detail이 각각 7일 때만 진행하세요.
-
-```text
-unity command --project-path . component get_properties --target "경로" --type ScanModel
+```sh
+unity command --project-path . editor invoke_menu --path "Tools/물체 갤러리"
+unity command --project-path . capture editor_window --window "물체 갤러리" --output-path Screenshots/initial.png
 ```
 
-`unity command --project-path . editor invoke_menu --path "Tools/물체 갤러리"`로 Editor Window를 열고 목표 기기를 선택한 뒤 검색어를 지우세요. 갤러리를 캡처한 뒤 물체 수와 Tris 합계, 맨 앞 세 모형의 이름을 적어 두세요.
+갤러리가 열리지 않으면 03의 `Assets/Editor/ObjectGallery.cs`와 컴파일 상태를 확인하고 중단한다. 이전 캡처가 있다면 새 파일명을 쓴다. 목표 기기, 빈 검색란, 전체 물체 68개, 합계 1,129,104 Tris를 캡처에서 확인한다. 조건이 다르면 물체를 변경하지 않는다.
 
-```text
-unity command --project-path . capture editor_window --window "물체 갤러리" --output-path Screenshots/now.png
-```
+각 단계에서 갤러리가 갱신될 때까지 기다린다. 10초가 지나도 수치가 맞지 않거나 명령 또는 캡처가 실패하면 실험을 중단하고 마지막 절의 복원 절차를 따른다.
 
-## 두 가지 실험
+## 실험 1. 카트 위 복사본만 끄기
 
-실험마다 갤러리 숫자가 바뀌면 물체 수와 Tris 합계를 적어 두세요. 같은 Editor Window를 찍되 위 캡처 명령에서 출력 경로만 바꾸세요.
-
-1. 카트 위 복사본만 끄고 `Screenshots/copy-off.png`를 찍으세요. 같은 명령에 `--active true`를 넣어 복사본을 다시 켜세요. 물체 수와 합계가 처음과 같을 때만 두 번째 실험으로 넘어가세요.
-
-```text
+```sh
 unity command --project-path . gameobject set_active --target "/Cart/Skull_Scan_Raw (1)" --active false
 ```
 
-2. 복사본을 포함한 세 모형의 detail만 각각 6으로 낮추세요. `Screenshots/detail-6.png`를 찍은 뒤 세 값 모두 7로 되돌리세요.
+물체가 67개로 바뀌면 위 캡처 명령의 출력 파일명을 `copy-off.png`로 바꿔 기록한다. 같은 물체를 `--active true`로 복원한다. Hierarchy와 갤러리를 다시 확인해 세 모형이 모두 켜지고 물체 수와 Tris 합계가 처음과 같을 때만 다음 실험을 시작한다.
 
-```text
-unity command --project-path . component set_field --target "경로" --component ScanModel --field detail --value 6
+## 실험 2. 세 모형의 detail 낮추기
+
+```sh
+unity command --project-path . component set_field --target "/Cart/Skull_Scan_Raw (1)" --component ScanModel --field detail --value 6
 ```
 
-## 숫자가 바뀌지 않거나 오류가 날 때
+위 명령의 `--target`을 바꿔 세 경로에 한 번씩 실행하고 변경에 성공한 경로를 기록한다. 세 값이 모두 6이고 각 모형이 81,920 Tris로 갱신되면 `detail-6.png`를 찍는다. 변경한 각 경로에 `--value 7`을 적용한다.
 
-숫자가 그대로라면 물체 갤러리 Editor Window만 닫았다가 다시 여세요. 목표 기기와 검색어를 확인한 뒤에도 수치가 맞지 않으면 비교를 멈추세요. 캡처에 실패하면 원인을 알리고 멈추세요. Camera 화면으로 갤러리 수치를 대신하지 마세요.
+## 복원과 보고
 
-오류가 나거나 비교를 중단해도 이번에 바꾼 값만 되돌리세요. 복구에 실패하면 해당 경로와 현재 값을 알리고 다음 실험을 시작하지 마세요.
-
-## 결과
-
-활성 상태와 detail, 물체 수와 합계가 처음과 같은지 확인하세요. 두 실험을 마치면 조건별 물체 수와 Tris 합계, 처음보다 줄어든 수를 표에 적고 갤러리 화면 세 장을 첨부해 주세요.
-Scene 합계에는 Camera 밖의 물체도 포함돼요. 이 수치로 기기의 프레임당 삼각형 수나 FPS를 추정하지 마세요.
+- 이번에 바꾼 값만 되돌린다. 응답이 끊겼다면 같은 프로젝트에 다시 연결한 뒤 실제 값을 먼저 조회한다. 복원이 안 되면 해당 경로와 현재 값을 알리고 추가 실험을 중단한다.
+- 세 모형의 활성 상태와 `detail`을 다시 조회하고 갤러리를 캡처해 물체 수와 합계를 비교한다. 복원 후에도 `isDirty`가 남을 수 있다. Scene은 저장하지 않는다.
+- 처음, 복사본을 끈 상태, 세 값을 낮춘 상태의 갤러리 캡처와 실제 물체 수, Tris 합계, 감소량을 보고한다. 캡처하지 못한 값은 추정하지 않는다. 갤러리는 카메라 밖의 모형까지 합산하므로 FPS나 실제 프레임당 삼각형 수로 해석하지 않는다.

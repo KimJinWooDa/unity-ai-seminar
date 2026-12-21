@@ -1,22 +1,107 @@
-# 지시 파일과 Skill
+# Unity에서 쓰는 스킬
 
-Codex CLI 실습에서는 [AGENTS.md](../demo-project/AGENTS.md)에서 목표 기기와 저장 규칙을, [SKILL.md](../demo-project/.agents/skills/quest-tris/SKILL.md)에서 두 실험의 순서와 복원 조건을 확인하세요.
+## unity-cli와 unity-pipeline은 언제 쓸까?
 
-Claude Code를 쓰면 [04 지시 파일](../guide/04-지시-파일.txt)과 [05 비교 절차](../guide/05-스킬-만들기.txt)의 Claude Code 안내에 따라 [CLAUDE.md](CLAUDE.md)와 [quest-tris](skills/quest-tris)를 복사하세요.
+저는 에디터 버전을 찾거나 테스트를 돌릴 때 `unity-cli`를 가장 자주 씁니다.
 
-## 참고 자료
+카트 위 두개골을 끄고 저장하기 전에는 Scene 파일을 읽어도 켜진 상태로 나옵니다. 이럴 때는 `unity-pipeline`으로 에디터에서 직접 확인합니다.
 
-| 내용 | 문서 |
+| Unity 공식 스킬 | Codex에 보낼 요청 예시 |
 |---|---|
-| `/init`으로 지시 파일 초안 만들기 | [Claude Code](https://code.claude.com/docs/en/memory), [Codex](https://developers.openai.com/codex/cli/slash-commands/) |
-| 프로젝트 지시 파일을 읽는 순서 | [AGENTS.md](https://agents.md/), [Codex의 적용 순서](https://developers.openai.com/codex/guides/agents-md/) |
-| Skill 저장 위치와 직접 호출하는 방법 | [Claude Code](https://code.claude.com/docs/en/skills), [Codex CLI](https://developers.openai.com/codex/skills/) |
-| Unity Editor에 명령 보내기 | [Unity Pipeline](https://docs.unity.com/en-us/unity-cli/unity-pipeline/unity-pipeline-package), [열린 Scene 목록 조회](https://docs.unity3d.com/Packages/com.unity.pipeline@1.1/manual/commands/scenes.html#scene-list_open) |
+| [unity-cli](https://docs.unity.com/en-us/unity-cli/use-unity-cli) | `$unity-cli 이 프로젝트의 Unity 버전이 내 컴퓨터에 설치돼 있는지 확인해 줘. 설치는 하지 마.` |
+| [unity-pipeline](https://docs.unity.com/en-us/unity-cli/unity-pipeline/unity-pipeline-package) | `$unity-pipeline 지금 열린 Scene에서 이름에 Skull이 들어간 물체의 경로와 활성 상태를 알려 줘.` |
 
-## 도구와 라이선스
+[Unity CLI를 설치](../guide/00-준비.txt)한 뒤 프로젝트 루트에서 사용 중인 도구에 맞는 명령 하나만 실행합니다. `--local`은 현재 프로젝트에만 설치하는 옵션입니다.
 
-| 도구 | 라이선스 |
+**Codex CLI**
+
+```sh
+unity skill install codex --local --skill unity-cli --skill unity-pipeline
+```
+
+**Claude Code**
+
+```sh
+unity skill install claude-code --local --skill unity-cli --skill unity-pipeline
+```
+
+스킬에는 명령을 쓰는 방법이 적혀 있습니다. 에디터에서 이 명령을 받는 역할은 `com.unity.pipeline` 패키지가 맡습니다. [수술실 프로젝트](../demo-project/Packages/manifest.json)에는 이미 들어 있습니다.
+
+**다른 Unity 6 프로젝트**에 이 패키지가 없다면 프로젝트 루트에서 아래 명령을 실행합니다. Unity CLI가 `Packages/manifest.json`에 패키지를 추가합니다.
+
+```sh
+unity pipeline install --project-path .
+```
+
+프로젝트를 열고 컴파일이 끝나면 `unity status --project-path .`로 경로와 `ready` 상태를 확인합니다. 에디터 버전만 조회할 때는 이 패키지가 필요 없습니다.
+
+## 내 프로젝트에 스킬 복사하기
+
+프로젝트 루트는 `Assets`, `Packages`, `ProjectSettings`가 나란히 있는 폴더입니다. 여기에 도구별 스킬 폴더를 만들고 [examples/skills](skills)에서 필요한 **폴더 전체**를 복사합니다. 같은 이름의 폴더가 있으면 먼저 내용을 비교합니다.
+
+[ui-check](skills/ui-check)를 복사했다면 프로젝트 루트에서 새 대화를 열어 스킬 이름을 입력합니다.
+
+| 도구 | 프로젝트 안의 파일 위치 | 직접 호출 |
+|---|---|---|
+| [Codex CLI](https://developers.openai.com/codex/skills/) | `.agents/skills/ui-check/SKILL.md` | `$ui-check` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/ui-check/SKILL.md` | `/ui-check` |
+
+### [ui-check](skills/ui-check/SKILL.md)로 버튼 글자 확인하기
+
+```text
+$ui-check 설정 화면의 시작 버튼을 작은 화면과 큰 화면에서 각각 캡처해 줘.
+영어로 바꿨을 때도 글자와 테두리 사이에 여백이 남는지 확인해 줘.
+```
+
+강의 74~75쪽에서 다룬 예시입니다. 같은 메뉴를 두 크기로 열어 글자 끝이나 아래 줄이 잘리는지 확인합니다. 버튼과 언어는 작업 중인 프로젝트에 맞게 바꿉니다.
+
+### [unity-headless](skills/unity-headless/SKILL.md)로 테스트 실행하기
+
+```text
+$unity-headless 인벤토리에서 아이템을 두 번 눌렀을 때 수량을 검사하는
+Play Mode 테스트가 있으면 실행해 줘. 실패하면 기대값과 실제 값을 알려 줘.
+```
+
+제가 쓰는 자동 검증 절차에서 기존 테스트를 실행하고 결과를 읽는 부분만 추렸습니다. Unity CLI와 해당 테스트가 필요합니다. 수술실 예제에는 자동 테스트가 없습니다.
+
+### [unity-meta-check](skills/unity-meta-check/SKILL.md)로 에셋 이동 확인하기
+
+```text
+$unity-meta-check Assets에서 빠진 .meta 파일과 중복 GUID를 찾아 줘.
+파일은 수정하지 마.
+```
+
+파일 탐색기에서 에셋만 옮기고 `.meta`를 원래 위치에 남겨 두면 Unity가 새 GUID를 만들어 기존 참조가 끊길 수 있습니다. [검사 스크립트](skills/unity-meta-check/scripts/check_meta.py)는 Python 3으로 실행합니다. 이 저장소에서는 `demo-project`가 보이는 폴더에서 아래 명령을 실행합니다. Python 3을 `python3`로 실행하는 환경에서는 첫 단어만 바꿉니다.
+
+```sh
+python examples/skills/unity-meta-check/scripts/check_meta.py demo-project/Assets
+```
+
+## SKILL.md 작성 예시
+
+```markdown
+---
+name: ui-check
+description: Unity에서 버튼 크기나 문구를 바꾼 뒤 두 화면 크기에서 글자 잘림을 확인한다.
+---
+
+같은 메뉴를 두 해상도에서 열고 버튼을 캡처한다.
+글자가 잘렸다면 해상도와 언어, 잘린 위치를 기록한다.
+```
+
+`name`은 호출할 이름, `description`은 이 절차가 필요한 상황입니다. 폴더 이름은 `name`과 맞춥니다. 나머지 폴더는 필요한 경우에만 만듭니다.
+
+| 폴더 | 용도 |
 |---|---|
-| [Anthropic의 skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) | [Apache 2.0](https://github.com/anthropics/skills/blob/main/skills/skill-creator/LICENSE.txt) |
-| [Superpowers의 brainstorming](https://github.com/obra/superpowers/tree/main/skills/brainstorming) | [MIT](https://github.com/obra/superpowers/blob/main/LICENSE) |
-| [Unity 공식 unity-agent-plugin](https://github.com/Unity-Technologies/unity-agent-plugin) | [Unity Companion License](https://github.com/Unity-Technologies/unity-agent-plugin/blob/main/LICENSE.md) |
+| 스킬의 `scripts/` | [check_meta.py](skills/unity-meta-check/scripts/check_meta.py)처럼 스킬이 실행할 코드 |
+| 스킬의 `references/` | 작업 중 참고할 문서 |
+| 스킬의 `assets/` | 결과물을 만들 때 사용할 템플릿 |
+| Unity 프로젝트의 `Assets/` | Scene, C# 스크립트, 텍스처, 머티리얼 등 게임에 쓰는 파일 |
+
+[quest-tris](../demo-project/.agents/skills/quest-tris/SKILL.md)는 [수술실 실습](../demo-project) 전용입니다. Scene 경로와 모형 이름이 본문에 들어 있습니다. Claude Code용 복사 경로는 [05 비교 절차](../guide/05-스킬-만들기.txt)에 있습니다. 목표 기기처럼 매번 적용할 조건은 [AGENTS.md](../demo-project/AGENTS.md)에 따로 적었습니다.
+
+## 강의 77쪽 참고 자료
+
+- 프로젝트 규칙 작성과 `/init` 사용법은 [Codex](https://developers.openai.com/codex/guides/agents-md/)와 [Claude Code](https://code.claude.com/docs/en/memory) 문서에서 확인할 수 있습니다.
+- [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator)는 스킬 작성과 평가, [brainstorming](https://github.com/obra/superpowers/tree/main/skills/brainstorming)은 개발 전 요구사항을 구체화할 때 쓰는 예시입니다.
+- [Unity 공식 플러그인](https://github.com/Unity-Technologies/unity-agent-plugin)과 [Unity 스킬 목록](https://github.com/Unity-Technologies/skills)에서 다른 작업에 맞는 스킬을 찾을 수 있습니다.

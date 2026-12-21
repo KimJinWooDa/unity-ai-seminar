@@ -23,7 +23,7 @@ public class ScanModel : MonoBehaviour
 #if UNITY_EDITOR
     volatile bool rebuildRequested;
 
-    // OnValidate는 로딩 스레드에서도 호출될 수 있어요.
+    // 로딩 스레드에서 OnValidate가 호출될 수 있으므로 메시 생성은 다음 Editor 업데이트로 미룬다.
     void OnValidate()
     {
         detail = System.Math.Clamp(detail, 1, 7);

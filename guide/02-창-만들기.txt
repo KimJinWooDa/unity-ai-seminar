@@ -1,34 +1,24 @@
-02. 물체 갤러리 Editor Window 만들기
+02. 물체 갤러리 만들기
 
-SurgicalRoom Scene을 열어 두세요.
-01에서 쓰던 Codex 대화에 아래 요청을 붙여 넣거나 [예제 코드]를 사용하세요.
+01에서 열어 둔 Codex 대화에 아래 요청을 입력합니다.
 
-[Prompt]
-Unity Editor의 Tools > 물체 갤러리에서 열 수 있는 Editor Window를 만들어 줘.
+[요청]
+Unity의 Tools > 물체 갤러리에서 열리는 Editor Window를 만들어 줘.
+활성 Scene에서 켜져 있고 Mesh가 있는 물체를 삼각형 수(Tris)가 많은 순서로 정렬해 줘.
+카드마다 미리보기 아래에 이름과 Tris를 적고, 창 상단에는 물체 수와 Tris 합계를 표시해 줘.
+물체의 활성 상태나 Mesh가 바뀌면 카드와 합계도 갱신해 줘.
+카드를 누르면 Hierarchy에서 물체를 선택하고 Scene View에서 확대해 줘.
 
-활성 Scene에서 켜져 있고 Mesh가 있는 GameObject만 카드로 보여 줘.
-미리보기 아래에 이름과 삼각형 수(Tris)를 적고 Tris가 많은 순서로 정렬해 줘.
+코드는 Assets/Editor/ObjectGallery.cs 한 파일에만 작성하고 Scene은 그대로 둬.
+컴파일 오류가 없는지 확인한 뒤 갤러리를 열고 캡처해 줘.
 
-맨 위에 물체 수와 Tris 합계를 표시해 줘.
-GameObject를 켜고 끄거나 Mesh가 바뀌면 카드와 두 값을 자동으로 갱신해 줘.
+[예제 코드로 진행할 때]
+answer/02-ObjectGallery.cs를 demo-project/Assets/Editor/ObjectGallery.cs로 복사합니다.
+Editor 폴더가 없으면 새로 만듭니다. 이미 작성한 코드가 있다면 덮어쓰기 전에 비교합니다.
 
-카드를 누르면 Hierarchy에서 그 물체를 선택하고 Scene View에서 확대해 줘.
-
-코드는 Assets/Editor/ObjectGallery.cs 한 파일에만 작성하고 Scene은 수정하지 마.
-컴파일 오류가 없는지 확인한 뒤 Editor Window를 열어 캡처해 줘.
-코드와 캡처를 저장한 경로도 알려 줘.
-[Prompt 끝]
-
-[예제 코드]
-원본  answer/02-ObjectGallery.cs
-대상  demo-project/Assets/Editor/ObjectGallery.cs
-
-Editor 폴더가 없으면 만든 뒤 원본을 대상 경로에 복사하세요.
-이미 ObjectGallery.cs가 있으면 복사하기 전에 코드를 비교하세요.
-
-[결과 확인]
-Tools > 물체 갤러리에서 물체 68개, 합계 1,129,104 Tris가 보여요.
-맨 앞 세 모형은 각각 327,680 Tris예요.
-두개골 카드를 번갈아 눌러 테이블과 카트 위의 모형을 구분해 보세요.
+[확인]
+Tools > 물체 갤러리를 엽니다. 메뉴가 없다면 Assets > Refresh 후 Console을 확인합니다.
+처음에는 물체 68개와 합계 1,129,104 Tris가 표시됩니다.
+두개골 카드 두 장을 번갈아 누르면 각각 테이블과 카트 위 모형이 선택됩니다.
 
 다음 → 03-창-다듬기.txt
