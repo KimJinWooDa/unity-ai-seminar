@@ -1,25 +1,15 @@
-04. 프로젝트 지시 파일 만들기
+04. 목표 기기와 Scene 저장 규칙
 
-examples/CLAUDE.md에 목표 기기와 Scene 저장 규칙이 들어 있어요.
+[Codex CLI]
+demo-project/AGENTS.md를 열어 보세요.
 
-Codex        demo-project/AGENTS.md
-Claude Code  demo-project/CLAUDE.md
+목표 기기는 Meta Quest 2입니다. 모형을 비교한 뒤에는 바꾼 값을 원래대로 돌리고, Scene을 저장하기 전에 변경 내용과 저장 여부를 확인합니다.
 
-[예제 복사]
-README.md와 examples가 있는 폴더에서 터미널을 하나 더 여세요.
-도구와 운영체제에 맞는 [명령] 한 묶음만 실행하세요.
-덮어쓸지 물으면 n을 입력하세요. 기존 파일에는 필요한 내용만 추가하세요.
+다음 → 05-스킬-만들기.txt
 
-[명령] Codex, Windows PowerShell
-$dest = 'demo-project\AGENTS.md'
-if (Test-Path -LiteralPath $dest) {
-    Write-Warning "$dest 파일이 이미 있어요."
-} else {
-    Copy-Item -LiteralPath examples\CLAUDE.md -Destination $dest
-}
-
-[명령] Codex, macOS 또는 Linux
-cp -i examples/CLAUDE.md demo-project/AGENTS.md
+[Claude Code를 쓰는 경우]
+README.md와 examples 폴더가 있는 곳에서 운영체제에 맞는 명령을 실행하세요.
+CLAUDE.md가 이미 있다면 두 파일을 비교하고 필요한 내용만 추가하세요.
 
 [명령] Claude Code, Windows PowerShell
 $dest = 'demo-project\CLAUDE.md'
@@ -31,15 +21,3 @@ if (Test-Path -LiteralPath $dest) {
 
 [명령] Claude Code, macOS 또는 Linux
 cp -i examples/CLAUDE.md demo-project/CLAUDE.md
-
-[예제를 복사하지 않고 직접 작성할 때]
-demo-project에서 Codex나 Claude Code를 열고 /init으로 초안을 만드세요.
-
-[Prompt]
-프로젝트 지시 파일에 다음 규칙을 추가해 줘.
-- 목표 기기는 Meta Quest 2야.
-- 비교가 끝나면 바꾼 값을 원래대로 돌려줘.
-- Scene을 저장하기 전에 어느 물체의 어떤 값을 바꿨는지 알려 주고 내 허락을 받아 줘.
-[Prompt 끝]
-
-다음 → 05-스킬-만들기.txt

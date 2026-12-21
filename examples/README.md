@@ -1,8 +1,8 @@
 # 지시 파일과 Skill
 
-[04 지시 파일](../guide/04-지시-파일.txt)의 명령으로 [CLAUDE.md](CLAUDE.md)를 `demo-project`에 복사하세요. Codex CLI용 명령을 쓰면 파일 이름이 `AGENTS.md`로 바뀌어요.
+Codex CLI 실습에서는 [AGENTS.md](../demo-project/AGENTS.md)에서 목표 기기와 저장 규칙을, [SKILL.md](../demo-project/.agents/skills/quest-tris/SKILL.md)에서 두 실험의 순서와 복원 조건을 확인하세요.
 
-[05 Skill 설치](../guide/05-스킬-만들기.txt)에서 [quest-tris/SKILL.md](skills/quest-tris/SKILL.md)를 복사한 뒤 `demo-project`에서 Claude Code나 Codex를 다시 실행하세요. [06 삼각형 수 비교](../guide/06-스킬로-확인.txt)의 요청은 새로 연 대화에 입력하세요.
+Claude Code를 쓰면 [04 지시 파일](../guide/04-지시-파일.txt)과 [05 비교 절차](../guide/05-스킬-만들기.txt)의 Claude Code 안내에 따라 [CLAUDE.md](CLAUDE.md)와 [quest-tris](skills/quest-tris)를 복사하세요.
 
 ## 참고 자료
 

@@ -5,7 +5,8 @@ SurgicalRoom Scene만 열어 두세요.
 Tools > 물체 갤러리에서 Quest 2를 선택하고 검색어를 지우세요.
 
 [Skill로 비교]
-demo-project에서 Codex나 Claude Code를 다시 실행하세요.
+demo-project에서 실행한 Codex CLI에 아래 요청을 입력하세요.
+Claude Code에서 Skill을 방금 설치했다면 새 대화를 여세요.
 
 [Prompt]
 quest-tris로 카트 위 복사본을 껐을 때와 세 모형의 detail을 낮췄을 때를 비교해 줘.
