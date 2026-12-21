@@ -1,8 +1,8 @@
 # Unity와 AI 세미나
 
-Unity 작업에서 제가 가장 자주 쓰는 스킬은 **`unity-cli`**입니다. 프로젝트에 맞는 에디터 버전을 찾거나 테스트를 돌릴 때 씁니다. 수술실 실습에서는 `unity-pipeline`으로 현재 열린 Scene에서 카트 위 두개골을 찾습니다.
+Unity 작업에서 제가 가장 자주 쓰는 스킬은 `unity-cli`입니다. 프로젝트에 맞는 에디터 버전을 찾거나 테스트를 돌릴 때 씁니다. 수술실 실습에서는 `unity-pipeline`으로 카트 위 두개골의 위치를 확인합니다.
 
-[공식 스킬 설치 방법과 프로젝트별 사용 예시](examples/README.md)
+[Unity 스킬 설치 방법과 사용 예시](examples/README.md)
 
 | 하고 싶은 일 | 스킬 |
 |---|---|
@@ -13,7 +13,7 @@ Unity 작업에서 제가 가장 자주 쓰는 스킬은 **`unity-cli`**입니�
 
 ## 수술실 실습 시작하기
 
-[ZIP 다운로드](https://github.com/KimJinWooDa/unity-ai-seminar/archive/refs/heads/main.zip) 후 압축을 풉니다. Unity Hub에서 추가할 폴더는 **`demo-project`**입니다. 실습에 사용한 Unity 버전은 `6000.3.28f1`입니다.
+[ZIP 파일](https://github.com/KimJinWooDa/unity-ai-seminar/archive/refs/heads/main.zip)을 받아 압축을 풉니다. Unity Hub에서 `demo-project` 폴더를 추가하고 Unity `6000.3.28f1`로 엽니다.
 
 **Codex로 갤러리를 직접 만들려면** [00 준비](guide/00-준비.txt)부터 시작합니다. 터미널 명령은 `demo-project`에서 실행하고, `[요청]` 아래 문장은 Codex 대화창에 입력합니다.
 
