@@ -4,14 +4,54 @@ Claude Code에서 제가 가장 자주 쓴 Unity 스킬은 [unity-headless](exam
 
 [Unity 스킬 설치 방법과 사용 예시](examples/README.md)
 
-| 구분 | 스킬 | 용도 |
-|---|---|---|
-| 자주 쓰는 스킬 | [unity-headless](examples/skills/unity-headless/SKILL.md) | Edit Mode와 Play Mode 테스트 실행 |
-| 자주 쓰는 스킬 | [unity-cli](https://docs.unity.com/en-us/unity-cli/use-unity-cli) | 프로젝트에 맞는 에디터 버전 찾기 |
-| 수술실 실습 | [unity-pipeline](https://docs.unity.com/en-us/unity-cli/unity-pipeline/unity-pipeline-package) | 열린 Scene에서 카트 위 두개골 찾기 |
-| 수술실 실습 | [quest-tris](demo-project/.agents/skills/quest-tris/SKILL.md) | 복사본을 끄거나 모형의 정밀도를 낮췄을 때 삼각형 수 비교 |
-| 응용 예제 | [ui-check](examples/skills/ui-check/SKILL.md) | 두 해상도에서 버튼 글자가 잘리는지 확인 |
-| 응용 예제 | [unity-meta-check](examples/skills/unity-meta-check/SKILL.md) | 에셋을 옮긴 뒤 빠진 `.meta` 파일과 중복 GUID 찾기 |
+<table>
+  <thead>
+    <tr>
+      <th width="196" height="44">스킬</th>
+      <th width="174">출처</th>
+      <th width="456">용도</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><th colspan="3" align="left" height="50">자주 쓰는 스킬</th></tr>
+    <tr>
+      <td height="44"><a href="examples/skills/unity-headless/SKILL.md">unity-headless</a></td>
+      <td align="center">저장소 내 스킬</td>
+      <td>Edit Mode와 Play Mode 테스트 실행</td>
+    </tr>
+    <tr>
+      <td height="44"><a href="https://docs.unity.com/en-us/unity-cli/use-unity-cli">unity-cli</a></td>
+      <td align="center">Unity 공식 스킬</td>
+      <td>프로젝트에 맞는 에디터 버전 찾기</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr><th colspan="3" align="left" height="50">수술실 실습</th></tr>
+    <tr>
+      <td height="44"><a href="https://docs.unity.com/en-us/unity-cli/unity-pipeline/unity-pipeline-package">unity-pipeline</a></td>
+      <td align="center">Unity 공식 스킬</td>
+      <td>열린 Scene에서 카트 위 두개골 찾기</td>
+    </tr>
+    <tr>
+      <td height="44"><a href="demo-project/.agents/skills/quest-tris/SKILL.md">quest-tris</a></td>
+      <td align="center">저장소 내 스킬</td>
+      <td>복사본을 끄거나 모형의 정밀도를 낮췄을 때 삼각형 수 비교</td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr><th colspan="3" align="left" height="50">응용 예제</th></tr>
+    <tr>
+      <td height="44"><a href="examples/skills/ui-check/SKILL.md">ui-check</a></td>
+      <td align="center">저장소 내 스킬</td>
+      <td>두 해상도에서 버튼 글자가 잘리는지 확인</td>
+    </tr>
+    <tr>
+      <td height="44"><a href="examples/skills/unity-meta-check/SKILL.md">unity-meta-check</a></td>
+      <td align="center">저장소 내 스킬</td>
+      <td>에셋을 옮긴 뒤 빠진 <code>.meta</code> 파일과 중복 GUID 찾기</td>
+    </tr>
+  </tbody>
+</table>
 
 ## 수술실 실습 시작하기
 
