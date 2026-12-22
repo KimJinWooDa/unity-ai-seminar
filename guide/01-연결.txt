@@ -2,22 +2,22 @@
 
 1. 수술실 열기
 Unity Hub의 Projects > Add > Add project from disk에서
-Assets, Packages, ProjectSettings가 들어 있는 폴더를 선택해 엽니다.
+Assets, Packages, ProjectSettings가 들어 있는 폴더를 열고,
 Unity의 Project 창에서 Assets > Scenes > SurgicalRoom을 더블클릭합니다.
 
 2. 연결 확인
-프로젝트 루트에서 터미널을 엽니다.
-Windows라면 탐색기에서 이 폴더를 열고 주소창에 powershell을 입력한 뒤 Enter를 누릅니다.
+프로젝트 루트에서 터미널을 열고 아래 두 명령을 차례로 실행합니다.
+Windows에서는 탐색기로 프로젝트 루트를 연 뒤 주소창에 powershell을 입력하고 Enter를 누르면 됩니다.
 
 unity status --project-path .
 unity command --project-path . scene list_open
 
-프로젝트 경로가 맞고 상태가 ready인지, Assets/Scenes/SurgicalRoom.unity 하나만 열려 있는지 확인합니다.
+프로젝트 경로가 맞고 상태가 ready인지, 열린 Scene 목록에 Assets/Scenes/SurgicalRoom.unity만 있는지 확인합니다.
 연결되지 않으면 Unity가 패키지를 불러왔는지, Console에 컴파일 오류가 있는지 확인합니다.
 
 3. Unity Pipeline 스킬 설치
-수술실 프로젝트에는 에디터가 명령을 받을 패키지가 이미 들어 있으므로 Codex용 스킬만 설치합니다.
-이 프로젝트에 unity-pipeline 스킬이 이미 있다면 건너뜁니다.
+수술실 프로젝트에는 에디터가 명령을 받는 패키지가 이미 들어 있으므로
+Codex용 unity-pipeline 스킬이 없을 때만 아래 명령을 실행합니다.
 
 unity skill install codex --local --skill unity-pipeline
 
@@ -30,6 +30,6 @@ codex
 각 모형의 Hierarchy 경로와 삼각형 수를 알려 줘.
 
 [확인]
-테이블과 카트 위의 두개골 두 개와 옆 테이블의 척추 한 개는 각각 327,680 Tris입니다.
+테이블과 카트에 놓인 두개골 두 개와 옆 테이블의 척추 한 개는 각각 327,680 Tris입니다.
 
 다음 → 02-창-만들기.txt

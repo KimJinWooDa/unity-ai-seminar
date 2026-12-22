@@ -1,6 +1,6 @@
 # Unity와 AI 세미나
 
-Claude Code에서 제가 가장 자주 쓴 Unity 스킬은 [unity-headless](examples/skills/unity-headless/SKILL.md)입니다. 에디터 창을 띄우지 않고 게임을 검증하는 과정에서 기존 테스트를 실행하고 실패 원인을 찾는 부분을 추려 공개했습니다.
+Claude Code에서 제가 가장 자주 쓴 Unity 스킬은 [unity-headless](examples/skills/unity-headless/SKILL.md)로, 에디터 창을 띄우지 않고 기존 테스트를 실행해 실패 원인을 찾는 부분을 추려 공개했습니다.
 
 [Unity 스킬 설치 방법과 사용 예시](examples/README.md)
 
@@ -60,13 +60,13 @@ Unity Hub에서 **`Assets`, `Packages`, `ProjectSettings`가 나란히 있는 �
 - 세미나 ZIP 또는 Git으로 받은 경우 → `unity-ai-seminar/`
 - [GitHub ZIP](https://github.com/KimJinWooDa/unity-ai-seminar/archive/refs/heads/main.zip)을 풀었을 때 → `unity-ai-seminar-main/`
 
-**Codex로 갤러리를 직접 만들려면** [00 준비](guide/00-준비.txt)부터 시작합니다. 위 폴더에서 터미널 명령을 실행하고 `[요청]` 아래 문장은 Codex 대화창에 입력합니다.
+**Codex로 갤러리를 직접 만들려면** [00 준비](guide/00-준비.txt)부터 시작하고, 위 폴더에서 터미널 명령을 실행 후 `[요청]` 아래 문장은 Codex 대화창에 입력합니다.
 
 **완성된 예제 코드로 갤러리 열기**
 
 1. Unity에서 `Assets/Scenes/SurgicalRoom.unity`를 엽니다.
-2. `Assets/Editor` 폴더를 만들고 [03-ObjectGallery.cs](answer/03-ObjectGallery.cs)를 `ObjectGallery.cs`라는 이름으로 복사합니다. 02와 03은 클래스 이름이 같아 둘 중 하나만 넣습니다.
-3. 컴파일이 끝난 뒤 **Tools > 물체 갤러리**에서 `Skull`을 검색하고 복사본을 선택하면 오른쪽 위에 `/Cart/Skull_Scan_Raw (1)`이 표시됩니다. 검색어를 지우면 아래 화면처럼 전체 목록이 보입니다.
+2. `Assets/Editor` 폴더를 만들고, 클래스 이름이 같은 02와 03 중 완성본인 [03-ObjectGallery.cs](answer/03-ObjectGallery.cs)만 `ObjectGallery.cs`로 복사합니다.
+3. 컴파일 후 **Tools > 물체 갤러리**에서 `Skull`을 검색해 복사본을 선택하면 오른쪽 위에 `/Cart/Skull_Scan_Raw (1)`이 표시되고, 검색어를 지우면 아래처럼 전체 목록이 보입니다.
 
 ![물체 갤러리에서 카트 위 두개골 복사본을 선택한 화면](docs/object-gallery.png)
 
@@ -90,7 +90,7 @@ unity-ai-seminar/                        Unity Hub에서 열 폴더
 └─ docs/                                 갤러리 화면과 시연 GIF
 ```
 
-`Assets/Editor/ObjectGallery.cs`는 [02 실습](guide/02-창-만들기.txt)에서 만듭니다. 숨김 폴더 `.agents` 안의 [SKILL.md](.agents/skills/quest-tris/SKILL.md)에는 두 실험의 순서와 복원 조건이 적혀 있습니다.
+`Assets/Editor/ObjectGallery.cs`는 [02 실습](guide/02-창-만들기.txt)에서 만들고, 두 실험의 순서와 복원 조건은 숨김 폴더 `.agents` 안의 [SKILL.md](.agents/skills/quest-tris/SKILL.md)에서 확인합니다.
 
 ## 강의자료에서 이어 보기
 
