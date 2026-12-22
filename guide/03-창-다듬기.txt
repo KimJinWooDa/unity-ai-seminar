@@ -1,12 +1,10 @@
 03. 검색과 복사본 표시
 
 [요청]
-앞서 만든 물체 갤러리에 아래 기능을 추가해 줘.
-Assets/Editor/ObjectGallery.cs만 수정하고 Scene은 그대로 둬.
+Scene은 그대로 두고 Assets/Editor/ObjectGallery.cs만 수정해서 물체 갤러리에 아래 기능을 추가해 줘.
 
 1. 이름 검색
-이름으로 카드를 검색하고 결과 수와 전체 물체 수를 함께 표시해 줘.
-검색 중에도 Tris 합계는 Scene 전체를 기준으로 유지해 줘.
+이름으로 카드를 검색하면 결과 수와 전체 물체 수를 함께 표시하되 Tris 합계는 Scene 전체 기준으로 유지해 줘.
 일치하는 이름이 없으면 ‘검색 결과가 없습니다’라고 표시해 줘.
 
 2. 복사본 구분
@@ -22,12 +20,12 @@ Scene 합계가 선택한 범위의 상한을 넘으면 Tris가 가장 많은 �
 Quest 2에서 Skull_Scan_Raw (1)을 선택한 화면을 캡처해 줘.
 
 [예제 코드로 진행할 때]
-기존 코드와 비교한 뒤 demo-project/Assets/Editor/ObjectGallery.cs의 내용을
-answer/03-ObjectGallery.cs로 교체합니다. 02와 03을 함께 넣으면 클래스 이름이 중복됩니다.
+02와 03은 클래스 이름이 같으므로 기존 코드와 비교한 뒤
+demo-project/Assets/Editor/ObjectGallery.cs의 내용을 answer/03-ObjectGallery.cs로 교체합니다.
 
 [확인]
-Skull을 검색하면 68개 중 두 개만 남습니다. 복사본의 경로는 /Cart/Skull_Scan_Raw (1)입니다.
-검색어를 지우면 다시 68개가 보입니다. 두 경우 모두 합계는 1,129,104 Tris입니다.
+Skull을 검색하면 68개 중 두 개만 보이고 복사본을 선택하면 /Cart/Skull_Scan_Raw (1)이 표시됩니다.
+검색어를 지우면 다시 68개가 보이며 검색 전후 합계는 1,129,104 Tris로 같습니다.
 
 빨간 테두리는 삼각형이 많은 모형을 찾기 위한 표시입니다.
 갤러리에는 카메라 밖의 모형도 포함되므로 이 합계로 기기의 FPS를 판단할 수 없습니다.
