@@ -24,6 +24,11 @@ Claude Code에서 제가 가장 자주 쓴 Unity 스킬은 [unity-headless](exam
       <td align="center">Unity 공식 스킬</td>
       <td>프로젝트에 맞는 에디터 버전 찾기</td>
     </tr>
+    <tr>
+      <td height="44"><a href="https://github.com/epoko77-ai/im-not-ai">humanize-korean</a></td>
+      <td align="center">외부 공개 스킬</td>
+      <td>사실과 수치는 그대로 두고 AI가 쓴 한글 문장 다듬기</td>
+    </tr>
   </tbody>
   <tbody>
     <tr><th colspan="3" align="left" height="50">수술실 실습</th></tr>
