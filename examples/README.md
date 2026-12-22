@@ -45,7 +45,7 @@ unity skill install codex --local --skill unity-cli --skill unity-pipeline
 unity skill install claude-code --local --skill unity-cli --skill unity-pipeline
 ```
 
-에디터에서 명령을 받는 `com.unity.pipeline` 패키지는 [수술실 프로젝트](../demo-project/Packages/manifest.json)에 이미 들어 있습니다.
+에디터에서 명령을 받는 `com.unity.pipeline` 패키지는 [수술실 프로젝트](../Packages/manifest.json)에 이미 들어 있습니다.
 
 **다른 Unity 6 프로젝트**에 이 패키지가 없다면 프로젝트 루트에서 아래 명령을 실행해 `Packages/manifest.json`에 추가합니다.
 
@@ -76,10 +76,10 @@ $unity-meta-check 파일을 수정하지 말고 Assets에서 빠진 .meta 파일
 
 파일 탐색기에서 에셋만 옮기고 `.meta`를 원래 위치에 남겨 두면 Unity가 새 GUID를 만들어 기존 참조가 끊길 수 있습니다.
 
-`demo-project`가 보이는 폴더에서 아래 명령으로 [검사 스크립트](skills/unity-meta-check/scripts/check_meta.py)를 실행합니다. Python 3 실행 명령이 `python3`라면 첫 단어만 바꿉니다.
+`Assets`와 `examples`가 나란히 있는 프로젝트 루트에서 아래 명령으로 [검사 스크립트](skills/unity-meta-check/scripts/check_meta.py)를 실행합니다. Python 3 실행 명령이 `python3`라면 첫 단어만 바꿉니다.
 
 ```sh
-python examples/skills/unity-meta-check/scripts/check_meta.py demo-project/Assets
+python examples/skills/unity-meta-check/scripts/check_meta.py Assets
 ```
 
 ## SKILL.md 작성 예시
@@ -102,7 +102,7 @@ description: Unity에서 버튼 크기나 문구를 바꾼 뒤 두 화면 크기
 | 스킬의 `assets/` | 결과물을 만들 때 사용할 템플릿 |
 | Unity 프로젝트의 `Assets/` | Scene, C# 스크립트, 텍스처, 머티리얼 등 게임에 쓰는 파일 |
 
-[quest-tris](../demo-project/.agents/skills/quest-tris/SKILL.md)는 본문에 Scene 경로와 모형 이름을 지정해 둔 [수술실 실습](../demo-project) 전용 스킬입니다. 목표 기기처럼 매번 적용할 조건은 [AGENTS.md](../demo-project/AGENTS.md)에 따로 적었습니다. Claude Code에서 실습할 때는 [05 비교 절차](../guide/05-스킬-만들기.txt)에서 복사 경로를 확인합니다.
+[quest-tris](../.agents/skills/quest-tris/SKILL.md)는 본문에 Scene 경로와 모형 이름을 지정해 둔 [수술실 실습](../README.md) 전용 스킬입니다. 목표 기기처럼 매번 적용할 조건은 [AGENTS.md](../AGENTS.md)에 따로 적었습니다. Claude Code에서 실습할 때는 [05 비교 절차](../guide/05-스킬-만들기.txt)에서 복사 경로를 확인합니다.
 
 ## 강의 77쪽 참고 자료
 

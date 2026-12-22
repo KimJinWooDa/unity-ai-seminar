@@ -7,7 +7,7 @@ description: SurgicalRoom에서 카트 위 두개골 복사본만 끈 경우와 
 
 ## 시작 조건
 
-`demo-project`에서 실행한다. [프로젝트 규칙](../../../AGENTS.md)의 연결 확인 절차에 따라 경로와 `ready` 상태를 확인한다.
+프로젝트 루트에서 [프로젝트 규칙](../../../AGENTS.md)의 연결 확인 절차에 따라 경로와 `ready` 상태를 확인한다.
 
 ```sh
 unity command --project-path . editor status --format json

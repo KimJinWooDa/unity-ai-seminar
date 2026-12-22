@@ -6,7 +6,7 @@
 
 ## 작업 규칙
 
-- Unity를 조작하기 전에 `demo-project`에서 `unity status --project-path .`를 실행한다. 대상 프로젝트가 맞고 상태가 `ready`이면 `unity command --project-path . scene list_open`으로 수술실만 열려 있는지 확인한다.
+- Unity를 조작하기 전에 프로젝트 루트에서 `unity status --project-path .`를 실행한다. 대상 프로젝트가 맞고 상태가 `ready`이면 `unity command --project-path . scene list_open`으로 수술실만 열려 있는지 확인한다.
 - Scene과 에셋은 Unity CLI로 수정한다. `.unity`와 `.asset` 파일을 직접 편집하지 않는다.
 - 에디터 도구는 `Assets/Editor`, 모형을 만드는 코드는 `Assets/Demo`에 둔다. 요청받은 파일만 수정한다.
 - 이름이 비슷한 물체는 Hierarchy 경로로 구분한다. 어느 쪽을 바꿀지 불분명하면 먼저 묻는다.

@@ -1,17 +1,18 @@
 01. 에디터 연결과 모형 찾기
 
 1. 수술실 열기
-Unity Hub의 Projects > Add > Add project from disk에서 demo-project를 추가해 엽니다.
+Unity Hub의 Projects > Add > Add project from disk에서
+Assets, Packages, ProjectSettings가 들어 있는 폴더를 선택해 엽니다.
 Unity의 Project 창에서 Assets > Scenes > SurgicalRoom을 더블클릭합니다.
 
 2. 연결 확인
-demo-project 폴더에서 터미널을 엽니다.
+프로젝트 루트에서 터미널을 엽니다.
 Windows라면 탐색기에서 이 폴더를 열고 주소창에 powershell을 입력한 뒤 Enter를 누릅니다.
 
 unity status --project-path .
 unity command --project-path . scene list_open
 
-demo-project의 상태가 ready이고 Assets/Scenes/SurgicalRoom.unity 하나만 열려 있는지 확인합니다.
+프로젝트 경로가 맞고 상태가 ready인지, Assets/Scenes/SurgicalRoom.unity 하나만 열려 있는지 확인합니다.
 연결되지 않으면 Unity가 패키지를 불러왔는지, Console에 컴파일 오류가 있는지 확인합니다.
 
 3. Unity Pipeline 스킬 설치

@@ -1,6 +1,6 @@
 05. quest-tris 비교 절차 읽기
 
-실습 프로젝트에 포함된 Codex용 파일 demo-project/.agents/skills/quest-tris/SKILL.md를 엽니다.
+프로젝트 루트에서 Codex용 스킬 파일 .agents/skills/quest-tris/SKILL.md를 엽니다.
 .agents가 보이지 않으면 숨김 파일 표시를 켭니다.
 
 name에는 호출할 이름을, description에는 스킬을 쓸 상황을 적습니다.
@@ -10,11 +10,11 @@ name에는 호출할 이름을, description에는 스킬을 쓸 상황을 적습
 물체 수와 Tris 합계가 처음과 같을 때만 세 모형의 detail을 낮춥니다.
 
 [Claude Code로 실습할 때만]
-demo-project/.claude/skills/ 폴더를 만들고 그 안에 demo-project/.agents/skills/quest-tris 폴더 전체를 복사합니다.
+프로젝트 루트에 .claude/skills/ 폴더를 만들고 그 안에 .agents/skills/quest-tris 폴더 전체를 복사합니다.
 같은 이름의 폴더가 있다면 복사 전에 두 SKILL.md 파일을 비교합니다.
 
 복사 후 파일 위치
-demo-project/.claude/skills/quest-tris/SKILL.md
+.claude/skills/quest-tris/SKILL.md
 
 Unity 공식 스킬의 Claude Code 설치 명령은 examples/README.md에 있습니다.
 

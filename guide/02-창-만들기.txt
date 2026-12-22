@@ -13,8 +13,8 @@ Unity의 Tools > 물체 갤러리에서 열리는 Editor Window를 만들고
 컴파일 오류가 없는지 확인한 뒤 갤러리를 열고 캡처해 줘.
 
 [예제 코드로 진행할 때]
-Editor 폴더가 없으면 먼저 만든 뒤 answer/02-ObjectGallery.cs를
-demo-project/Assets/Editor/ObjectGallery.cs로 복사합니다.
+Assets 아래에 Editor 폴더가 없으면 먼저 만들고
+answer/02-ObjectGallery.cs를 Assets/Editor/ObjectGallery.cs로 복사합니다.
 이미 작성한 코드가 있다면 덮어쓰기 전에 비교합니다.
 
 [확인]

@@ -2,7 +2,12 @@
 
 [실습 파일]
 https://github.com/KimJinWooDa/unity-ai-seminar
-Code > Download ZIP으로 받은 파일의 압축을 풀면 README.md 옆에 demo-project, answer, guide 폴더가 보입니다.
+압축을 풀고 Assets, Packages, ProjectSettings가 나란히 있는 폴더를 찾습니다.
+
+세미나 ZIP                   unity-ai-seminar/
+GitHub > Code > Download ZIP  unity-ai-seminar-main/
+
+이 폴더가 프로젝트 루트이며 실습에 나오는 파일 경로는 모두 여기를 기준으로 합니다.
 
 [Unity Editor]
 Unity Hub에서 실습에 사용한 6000.3.28f1을 설치합니다.
