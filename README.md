@@ -55,10 +55,10 @@ Claude Code에서 제가 가장 자주 쓴 Unity 스킬은 [unity-headless](exam
 
 ## 수술실 실습 시작하기
 
-Unity Hub에서 **`Assets`, `Packages`, `ProjectSettings`가 나란히 있는 폴더**를 선택해 Unity `6000.3.28f1`로 엽니다.
+Unity Hub의 **Projects > Add > Add project from disk**에서 다운로드 방식에 맞는 폴더를 선택해 Unity `6000.3.28f1`로 엽니다.
 
-- 세미나 ZIP 또는 Git으로 받은 경우 → `unity-ai-seminar/`
-- [GitHub ZIP](https://github.com/KimJinWooDa/unity-ai-seminar/archive/refs/heads/main.zip)을 풀었을 때 → `unity-ai-seminar-main/`
+- 세미나 ZIP 또는 `git clone` → `unity-ai-seminar/`
+- [GitHub ZIP](https://github.com/KimJinWooDa/unity-ai-seminar/archive/refs/heads/main.zip) → `unity-ai-seminar-main/`
 
 **Codex로 갤러리를 직접 만들려면** [00 준비](guide/00-준비.txt)부터 시작하고, 위 폴더에서 터미널 명령을 실행 후 `[요청]` 아래 문장은 Codex 대화창에 입력합니다.
 

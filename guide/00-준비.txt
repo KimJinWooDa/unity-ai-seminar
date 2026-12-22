@@ -2,10 +2,10 @@
 
 [실습 파일]
 https://github.com/KimJinWooDa/unity-ai-seminar
-압축을 푼 뒤 Assets, Packages, ProjectSettings가 나란히 있는 폴더(프로젝트 루트)를 찾고,
-실습에 나오는 파일 경로는 이 폴더를 기준으로 확인합니다.
 
-세미나 ZIP                   unity-ai-seminar/
+실습에 나오는 파일 경로는 아래 프로젝트 폴더(프로젝트 루트)를 기준으로 합니다.
+
+세미나 ZIP 또는 git clone     unity-ai-seminar/
 GitHub > Code > Download ZIP  unity-ai-seminar-main/
 
 [Unity Editor]

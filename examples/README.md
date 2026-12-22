@@ -13,7 +13,7 @@ Play Mode 테스트가 있으면 실행하고 실패한 경우 기대값과 실�
 
 ## 내 프로젝트에 스킬 복사하기
 
-`Assets`, `Packages`, `ProjectSettings`가 있는 프로젝트 루트에 도구별 스킬 폴더를 만들고, [examples/skills](skills)에서 필요한 스킬을 **폴더째** 복사합니다. 같은 이름의 폴더가 있으면 복사 전에 내용을 비교합니다.
+프로젝트 루트에 도구별 스킬 폴더를 만들고, [examples/skills](skills)에서 필요한 스킬을 **폴더째** 복사합니다. 같은 이름의 폴더가 있으면 복사 전에 내용을 비교합니다.
 
 [unity-headless](skills/unity-headless)를 복사한 뒤에는 프로젝트 루트에서 새 대화를 열고 아래 표의 명령으로 호출합니다.
 
